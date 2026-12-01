@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>電子學（一）Chapter 4：雙載子接面電晶體 (BJT) 完整講義（11/23 ＋ 11/30）</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f4fa;
+      --ink: #1e293b;
+      --ink-muted: #475569;
+      /* 11/23 Blue theme */
+      --d1: #1d4ed8;
+      --d1-dark: #1e3a8a;
+      --d1-light: #dbeafe;
+      --d1-soft: #eff6ff;
+      /* 11/30 Teal theme */
+      --d2: #0f766e;
+      --d2-dark: #115e59;
+      --d2-light: #ccfbf1;
+      --d2-soft: #f0fdfa;
+      /* Semantic */
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --success: #047857;
+      --success-bg: #d1fae5;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --border: #e2e8f0;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Header */
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+      color: #fff;
+      padding: 38px 24px 32px;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+    .hero-badge.b-d1 { background: rgba(59, 130, 246, 0.35); border-color: #93c5fd; }
+    .hero-badge.b-d2 { background: rgba(20, 184, 166, 0.35); border-color: #5eead4; }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.95rem;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0;
+      color: #e2e8f0;
+      max-width: 860px;
+      font-size: 1rem;
+    }
+
+    /* Sticky Nav + Date Filter */
+    nav.toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .toc-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toc-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .toc-row a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      transition: all 0.16s ease;
+    }
+    .toc-row a:hover { background: #e2e8f0; color: #0f172a; }
+    .toc-row a.link-d1 { color: var(--d1-dark); background: var(--d1-soft); }
+    .toc-row a.link-d1:hover { background: var(--d1-light); }
+    .toc-row a.link-d2 { color: var(--d2-dark); background: var(--d2-soft); }
+    .toc-row a.link-d2:hover { background: var(--d2-light); }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 7px;
+    }
+    .filter-btn {
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .filter-btn:hover { border-color: #64748b; }
+    .filter-btn.active-all { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .filter-btn.active-d1 { background: var(--d1); color: #fff; border-color: var(--d1); }
+    .filter-btn.active-d2 { background: var(--d2); color: #fff; border-color: var(--d2); }
+
+    /* Main Layout */
+    main {
+      max-width: 1140px;
+      margin: 26px auto 64px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Date Range Banner */
+    .date-banner {
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      scroll-margin-top: 108px;
+    }
+    .date-banner.banner-d1 {
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+    }
+    .date-banner.banner-d2 {
+      background: linear-gradient(90deg, #115e59, #0d9488);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.22);
+    }
+    .date-banner h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .date-banner .scope-pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 108px;
+    }
+    section.card.card-d1 { border-top: 4px solid var(--d1); }
+    section.card.card-d2 { border-top: 4px solid var(--d2); }
+
+    h2.sec-title {
+      margin: 0 0 16px;
+      font-size: 1.42rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .sec-tag {
+      background: var(--d1);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sec-tag.tag-d2 { background: var(--d2); }
+    .sec-tag.tag-dark { background: #334155; }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.14rem;
+      color: #0f172a;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 4px solid;
+    }
+    .callout-prof { background: var(--d1-soft); border-color: var(--d1); }
+    .callout-teal { background: var(--d2-soft); border-color: var(--d2); }
+    .callout-warn { background: var(--accent-bg); border-color: var(--accent); }
+    .callout-danger { background: var(--danger-bg); border-color: var(--danger); }
+    .callout-success { background: var(--success-bg); border-color: var(--success); }
+    .callout-title { font-weight: 700; margin-bottom: 5px; display: block; }
+
+    /* Math styling */
+    .math-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.1rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .math-inline {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 3px;
+      font-size: 0.94em;
+      line-height: 1.25;
+    }
+    .frac .num { border-bottom: 1.5px solid #1e293b; padding: 0 5px 2px; }
+    .frac .den { padding: 2px 5px 0; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 14px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      section.card { padding: 20px 16px; }
+    }
+
+    .subcard {
+      background: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+    .subcard h4 {
+      margin: 0 0 8px;
+      color: #0f172a;
+      font-size: 1.03rem;
+    }
+
+    /* Diagram Figure */
+    figure.diagram {
+      margin: 16px 0;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+    }
+    figure.diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    figure.diagram figcaption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      text-align: left;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    /* Chapter Roadmap */
+    .roadmap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+      margin: 14px 0;
+    }
+    .road-step {
+      flex: 1 1 165px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      background: #f8fafc;
+    }
+    .road-step.done-d1 {
+      background: var(--d1-soft);
+      border-color: var(--d1);
+    }
+    .road-step.done-d2 {
+      background: var(--d2-soft);
+      border-color: var(--d2);
+    }
+    .road-step .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .road-step.done-d1 .badge { background: var(--d1); color: #fff; }
+    .road-step.done-d2 .badge { background: var(--d2); color: #fff; }
+    .road-step strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .road-step small { color: var(--ink-muted); font-size: 0.82rem; line-height: 1.45; display: block; }
+
+    /* Interactive Slow-Motion Tabs */
+    .step-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .step-btn {
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.16s ease;
+    }
+    .step-btn:hover { border-color: var(--d1); color: var(--d1); }
+    .step-btn.active { background: var(--d1); color: #fff; border-color: var(--d1); }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    /* Q&A Accordion */
+    .qa-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .btn-small {
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .btn-small:hover { background: var(--surface-soft); border-color: var(--d1); color: var(--d1); }
+    details.qa-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+    details.qa-item summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f8fafc;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.qa-item summary::-webkit-details-marker { display: none; }
+    details.qa-item summary::after {
+      content: "展開標準答法 ▾";
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--d1);
+      flex-shrink: 0;
+    }
+    details.qa-item[open] summary::after { content: "收合 ▴"; }
+    details.qa-item[open] summary { background: #f1f5f9; border-bottom: 1px solid var(--border); }
+    .qa-body { padding: 13px 17px; font-size: 0.95rem; }
+    .qa-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .qa-pill.p-d1 { background: var(--d1-light); color: var(--d1-dark); }
+    .qa-pill.p-d2 { background: var(--d2-light); color: var(--d2-dark); }
+
+    /* Tables */
+    table.cmp {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+    table.cmp th, table.cmp td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.cmp th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    table.cmp tr:nth-child(even) td { background: #fafcff; }
+
+    /* Visibility filter utility */
+    .hidden-by-filter { display: none !important; }
+
+    footer {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.87rem;
+      padding: 10px 20px 42px;
+    }
+
+    /* ===== 手機版優化 ===== */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #toTop {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.32);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #toTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .nav-toggle { display: flex; }
+      .toc-bar.collapsed .toc-wrap { display: none; }
+
+      header.hero { padding: 24px 16px 20px; }
+      .hero h1 { font-size: 1.5rem; line-height: 1.35; }
+      .hero p { font-size: 0.92rem; }
+      .hero-badge { font-size: 0.77rem; padding: 3px 10px; }
+
+      nav.toc-bar { padding: 6px 10px; }
+      .toc-wrap { gap: 6px; }
+      .toc-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 5px;
+        padding-bottom: 2px;
+      }
+      .toc-row::-webkit-scrollbar { display: none; }
+      .toc-row a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-size: 0.82rem;
+        padding: 7px 11px;
+      }
+      .filter-bar { font-size: 0.8rem; padding-top: 6px; gap: 6px; }
+      .filter-bar strong { display: block; width: 100%; }
+      .filter-btn { padding: 7px 12px; font-size: 0.8rem; white-space: nowrap; }
+
+      main { margin: 18px auto 48px; padding: 0 12px; gap: 18px; }
+      section.card { padding: 18px 14px; border-radius: 12px; scroll-margin-top: 72px; }
+      .date-banner { padding: 12px 14px; scroll-margin-top: 72px; }
+      .date-banner h2 { font-size: 1.05rem; }
+      .scope-pill { font-size: 0.76rem; }
+      h2.sec-title { font-size: 1.16rem; }
+      h3 { font-size: 1.04rem; margin-top: 18px; }
+
+      .subcard { padding: 12px 13px; }
+      .callout { padding: 12px 13px; }
+      .math-box { padding: 11px 12px; font-size: 1rem; }
+      .road-step { flex: 1 1 100%; }
+
+      figure.diagram {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px;
+      }
+      figure.diagram svg { min-width: 640px; height: auto; }
+      figure.diagram figcaption { font-size: 0.84rem; }
+
+      table.cmp { min-width: 620px; font-size: 0.86rem; }
+      table.cmp th, table.cmp td { padding: 9px 10px; }
+
+      .step-btn, .btn-small, .filter-btn { min-height: 42px; touch-action: manipulation; }
+      .step-btn { padding: 10px 14px; font-size: 0.88rem; }
+      .btn-small { padding: 9px 14px; }
+      details.qa-item summary { padding: 13px 14px; }
+      details.qa-item summary::after { font-size: 0.74rem; }
+
+      footer { font-size: 0.8rem; padding: 10px 16px 30px; }
+    }
+
+    @media print {
+      nav.toc-bar, .qa-controls, .step-controls { display: none !important; }
+      .step-panel { display: block !important; page-break-inside: avoid; }
+      .hidden-by-filter { display: block !important; }
+      section.card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badges">
+      <span class="hero-badge">電子學（一）Chapter 4 完整整合講義</span>
+      <span class="hero-badge b-d1">📅 2026.11.23：§4.1 ~ §4.3 (上)</span>
+      <span class="hero-badge b-d2">📅 2026.11.30：§4.3.1 ~ §4.4.4</span>
+      <span class="hero-badge">課本：Razavi《Fundamentals of Microelectronics》Ch.4</span>
+    </div>
+    <h1>Chapter 4：雙載子接面電晶體 (BJT) 物理與模型詳解</h1>
+    <p>
+      本講義將 <strong>Chapter 4</strong> 所有上課筆記整合於同一份檔案，並以<strong>藍色標記 2026.11.23 進度</strong>、<strong>藍綠色標記 2026.11.30 進度</strong>，方便你依日期複習或全章貫通，完整迎戰教授隨堂抽問！
+    </p>
+  </div>
+</header>
+
+<nav class="toc-bar collapsed" id="tocBar">
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="tocWrap">☰ 目錄與日期篩選</button>
+  <div class="toc-wrap" id="tocWrap">
+    <div class="toc-row">
+      <a href="#overview">🗺️ 全章地圖</a>
+      <a href="#date-1123" class="link-d1">📅 11/23 範圍</a>
+      <a href="#sec41" class="link-d1">§4.1 概述</a>
+      <a href="#sec42" class="link-d1">§4.2 結構符號</a>
+      <a href="#fig45" class="link-d1">Fig.4.5 收集</a>
+      <a href="#sec43" class="link-d1">§4.3 慢動作</a>
+      <a href="#date-1130" class="link-d2">📅 11/30 範圍</a>
+      <a href="#sec431" class="link-d2">§4.3.1 集極電流</a>
+      <a href="#sec432" class="link-d2">§4.3.2 基/射極電流</a>
+      <a href="#sec441" class="link-d2">§4.4.1 &amp; 4.4.3 大訊號與 g<sub>m</sub></a>
+      <a href="#sec444" class="link-d2">§4.4.4 小訊號模型</a>
+      <a href="#qa">🎤 教授抽問 (22題)</a>
+      <a href="#next">🔭 後續預習</a>
+    </div>
+    <div class="filter-bar">
+      <span><strong>快速篩選日期範圍：</strong></span>
+      <button class="filter-btn active-all" id="btn-all" onclick="filterDate('all')">顯示整章（11/23 ＋ 11/30）</button>
+      <button class="filter-btn" id="btn-1123" onclick="filterDate('1123')">只看 2026.11.23 筆記</button>
+      <button class="filter-btn" id="btn-1130" onclick="filterDate('1130')">只看 2026.11.30 筆記</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 0. Chapter Overview -->
+  <section id="overview" class="card">
+    <h2 class="sec-title"><span class="sec-tag tag-dark">全章鳥瞰</span>Chapter 4 學習進度地圖（已累積 2 堂課）</h2>
+    <p>
+      <strong>Chapter 4《Physics of Bipolar Transistors》</strong>的目標，是從「半導體物理」出發，一路推導出我們設計放大器所需的「大訊號與小訊號電路模型」。目前你已經學完最核心的前四大關卡：
+    </p>
+    <div class="roadmap">
+      <div class="road-step done-d1">
+        <span class="badge">✓ 2026.11.23</span>
+        <strong>§4.1 ~ §4.2 動機與結構</strong>
+        <small>為何二極體不能放大？三端點 VCCS、npn 三明治結構、Fig. 4.5 逆偏收集。</small>
+      </div>
+      <div class="road-step done-d1">
+        <span class="badge">✓ 2026.11.23</span>
+        <strong>§4.3 (上) 主動區物理</strong>
+        <small>BE 順偏、BC 逆偏、破除雙二極體迷思、三步驟慢動作載子傳輸。</small>
+      </div>
+      <div class="road-step done-d2">
+        <span class="badge">✓ 2026.11.30</span>
+        <strong>§4.3.1 ~ §4.3.2 電流公式</strong>
+        <small>基極線性濃度梯度 → I<sub>C</sub> = I<sub>S</sub>e<sup>V<sub>BE</sub>/V<sub>T</sub></sup>、理想電流源特性、β 與 KCL。</small>
+      </div>
+      <div class="road-step done-d2">
+        <span class="badge">✓ 2026.11.30</span>
+        <strong>§4.4.1 ~ §4.4.4 大小訊號模型</strong>
+        <small>大訊號因果鏈、轉導 g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub>、小訊號混合 π 模型 (r<sub>π</sub>, g<sub>m</sub>v<sub>π</sub>)。</small>
+      </div>
+      <div class="road-step">
+        <span class="badge">⏳ 下堂課預告</span>
+        <strong>§4.4.5 ~ §4.6 進階與 PNP</strong>
+        <small>Early 效應 (輸出電阻 r<sub>O</sub>)、飽和區 (Saturation)、PNP 電晶體。</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- DATE 1: 2026.11.23 -->
+  <!-- ===================================================================== -->
+  <div id="date-1123" class="date-banner banner-d1" data-date="1123">
+    <h2>📅 2026.11.23 上課筆記範圍</h2>
+    <span class="scope-pill">§4.1 概述 ｜ §4.2 BJT 結構與符號 ｜ Fig. 4.5 ｜ §4.3 主動區與慢動作分解（筆記 2 頁）</span>
+  </div>
+
+  <!-- Section 4.1 -->
+  <section id="sec41" class="card card-d1" data-date="1123">
+    <h2 class="sec-title"><span class="sec-tag">11/23 筆記 P.1 上半</span>§4.1 概述：為什麼二極體不能放大，必須用三端點元件？</h2>
+    <p>
+      對應課本 <strong>Section 4.1 General Considerations (Fig. 4.1)</strong>。教授先比較「二極體分壓電路」與「三端點受控電流源電路」，說明為何需要三端點元件才能達成訊號放大。
+    </p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 880 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二極體與三端點放大器比較圖">
+        <rect x="10" y="10" width="405" height="275" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+        <rect x="435" y="10" width="435" height="275" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="212" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">左圖：二極體（二端點元件，無法放大）</text>
+        <text x="652" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">右圖：三端點元件（受控電流源，可放大）</text>
+
+        <!-- LEFT: Diode -->
+        <circle cx="72" cy="145" r="22" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <text x="72" y="140" text-anchor="middle" font-size="14" font-weight="700">+</text>
+        <text x="72" y="159" text-anchor="middle" font-size="16" font-weight="700">−</text>
+        <text x="36" y="150" text-anchor="end" font-size="14" font-weight="700">V<tspan dy="4" font-size="11">in</tspan></text>
+        <line x1="72" y1="123" x2="72" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <line x1="72" y1="85" x2="145" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="145,73 145,97 170,85" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <line x1="170" y1="73" x2="170" y2="97" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="130" cy="85" r="4" fill="#dc2626"/>
+        <text x="130" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">①</text>
+        <circle cx="188" cy="85" r="4" fill="#dc2626"/>
+        <text x="188" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">②</text>
+        <text x="160" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">小訊號視為 r<tspan dy="3" font-size="10">d</tspan></text>
+        <line x1="170" y1="85" x2="295" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <line x1="230" y1="85" x2="230" y2="115" stroke="#1e293b" stroke-width="2"/>
+        <polyline points="230,115 222,121 238,129 222,137 238,145 222,153 238,161 230,167" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <line x1="230" y1="167" x2="230" y2="205" stroke="#1e293b" stroke-width="2"/>
+        <text x="252" y="146" font-size="14" font-weight="700">R</text>
+        <line x1="72" y1="167" x2="72" y2="205" stroke="#1e293b" stroke-width="2"/>
+        <line x1="72" y1="205" x2="295" y2="205" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="295" cy="85" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="295" cy="205" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <text x="310" y="90" font-size="14" font-weight="700">+</text>
+        <text x="310" y="150" font-size="14" font-weight="700" fill="#9a3412">V<tspan dy="4" font-size="11">out</tspan></text>
+        <text x="310" y="210" font-size="16" font-weight="700">−</text>
+        <rect x="35" y="226" width="355" height="44" rx="8" fill="#ffffff" stroke="#fdba74"/>
+        <text x="212" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">
+          V<tspan dy="3" font-size="11">out</tspan><tspan dy="-3"> = V</tspan><tspan dy="3" font-size="11">in</tspan><tspan dy="-3"> × R / (r</tspan><tspan dy="3" font-size="11">d</tspan><tspan dy="-3"> + R) &lt; V</tspan><tspan dy="3" font-size="11">in</tspan><tspan dy="-3">（永遠衰減）</tspan>
+        </text>
+
+        <!-- RIGHT: VCCS -->
+        <circle cx="485" cy="145" r="22" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <text x="485" y="140" text-anchor="middle" font-size="14" font-weight="700">+</text>
+        <text x="485" y="159" text-anchor="middle" font-size="16" font-weight="700">−</text>
+        <text x="457" y="150" text-anchor="end" font-size="14" font-weight="700">V<tspan dy="4" font-size="11">in</tspan></text>
+        <line x1="485" y1="123" x2="485" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <line x1="485" y1="85" x2="545" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="545" cy="85" r="4" fill="#dc2626"/>
+        <text x="530" y="72" font-size="12" font-weight="700" fill="#dc2626">① 輸入端</text>
+        <text x="548" y="106" font-size="13" font-weight="700">+</text>
+        <text x="548" y="150" font-size="14" font-weight="700" fill="#1d4ed8">V<tspan dy="4" font-size="11">1</tspan></text>
+        <text x="548" y="196" font-size="15" font-weight="700">−</text>
+        <line x1="485" y1="167" x2="485" y2="205" stroke="#1e293b" stroke-width="2"/>
+        <line x1="485" y1="205" x2="815" y2="205" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="625" cy="205" r="4" fill="#dc2626"/>
+        <line x1="625" y1="205" x2="625" y2="218" stroke="#dc2626" stroke-width="2"/>
+        <line x1="613" y1="218" x2="637" y2="218" stroke="#dc2626" stroke-width="2"/>
+        <line x1="618" y1="223" x2="632" y2="223" stroke="#dc2626" stroke-width="2"/>
+        <text x="652" y="222" font-size="12" font-weight="700" fill="#dc2626">② 共地端</text>
+        <line x1="650" y1="85" x2="650" y2="118" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="650,118 674,145 650,172 626,145" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+        <line x1="650" y1="130" x2="650" y2="160" stroke="#1d4ed8" stroke-width="2.2"/>
+        <polygon points="650,164 644,154 656,154" fill="#1d4ed8"/>
+        <line x1="650" y1="172" x2="650" y2="205" stroke="#1e293b" stroke-width="2"/>
+        <text x="622" y="135" text-anchor="end" font-size="13" font-weight="700" fill="#1d4ed8">I<tspan dy="3" font-size="10">1</tspan><tspan dy="-3">=kV</tspan><tspan dy="3" font-size="10">1</tspan></text>
+        <line x1="650" y1="85" x2="815" y2="85" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="745" cy="85" r="4" fill="#dc2626"/>
+        <text x="745" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">③ 輸出端</text>
+        <line x1="745" y1="85" x2="745" y2="115" stroke="#1e293b" stroke-width="2"/>
+        <polyline points="745,115 737,121 753,129 737,137 753,145 737,153 753,161 745,167" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <line x1="745" y1="167" x2="745" y2="205" stroke="#1e293b" stroke-width="2"/>
+        <text x="765" y="146" font-size="14" font-weight="700">R<tspan dy="4" font-size="11">L</tspan></text>
+        <path d="M 730 165 L 730 120" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2" fill="none"/>
+        <polygon points="730,116 726,124 734,124" fill="#dc2626"/>
+        <circle cx="815" cy="85" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="815" cy="205" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <text x="828" y="90" font-size="14" font-weight="700">+</text>
+        <text x="826" y="150" font-size="14" font-weight="700" fill="#1d4ed8">V<tspan dy="4" font-size="11">out</tspan></text>
+        <text x="828" y="210" font-size="16" font-weight="700">−</text>
+        <rect x="455" y="232" width="395" height="40" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="652" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">
+          V<tspan dy="3" font-size="11">out</tspan><tspan dy="-3"> = −k R</tspan><tspan dy="3" font-size="11">L</tspan><tspan dy="-3"> V</tspan><tspan dy="3" font-size="11">in</tspan><tspan dy="-3"> ， |A</tspan><tspan dy="3" font-size="11">v</tspan><tspan dy="-3">| = k R</tspan><tspan dy="3" font-size="11">L</tspan><tspan dy="-3"> （可大於 1 → 放大！）</tspan>
+        </text>
+      </svg>
+      <figcaption>
+        <strong>圖 1（11/23 筆記 P.1 上半 &amp; Fig. 4.1）：</strong>二極體小訊號等效為正電阻 <span class="math-inline">r<sub>d</sub></span>，分壓後必小於輸入；三端點 VCCS 只要設計 <span class="math-inline">k R<sub>L</sub> &gt; 1</span> 即可反相放大（<span class="math-inline">k</span> 就是 11/30 學到的互導 <span class="math-inline">g<sub>m</sub></span>！）。
+      </figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <div class="subcard">
+        <h4>📌 左圖：二極體為何不能放大？</h4>
+        <ul>
+          <li>二端點元件（①、②），小訊號下等效為正電阻 <span class="math-inline">r<sub>d</sub></span>。</li>
+          <li>分壓 <span class="math-inline">V<sub>out</sub> = V<sub>in</sub> · R / (r<sub>d</sub> + R) &lt; V<sub>in</sub></span>，永遠衰減。</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h4>📌 右圖：三端點元件如何放大？</h4>
+        <ul>
+          <li>受控源向下抽電流 <span class="math-inline">I<sub>1</sub> = k V<sub>1</sub></span>，流經 <span class="math-inline">R<sub>L</sub></span> 由地往上拉，造成負號：<span class="math-inline">V<sub>out</sub> = −k R<sub>L</sub> V<sub>in</sub></span>。</li>
+          <li>電壓增益 <span class="math-inline">|A<sub>v</sub>| = k R<sub>L</sub></span>，有機會大於 1（放大）；<span class="math-inline">k</span> 單位為 <span class="math-inline">Ω<sup>−1</sup></span>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4.2 -->
+  <section id="sec42" class="card card-d1" data-date="1123">
+    <h2 class="sec-title"><span class="sec-tag">11/23 筆記 P.1 中段</span>§4.2 Structure of BJT（結構與電路符號）</h2>
+    <figure class="diagram">
+      <svg viewBox="0 0 880 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="npn BJT 物理結構與電路符號">
+        <rect x="10" y="10" width="465" height="285" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="242" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">npn 電晶體物理結構（三明治結構）</text>
+        <rect x="110" y="78" width="130" height="58" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="175" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">n</text>
+        <line x1="175" y1="78" x2="175" y2="54" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="175" cy="50" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <text x="255" y="60" font-size="14" font-weight="700" fill="#1e3a8a">Collector (集極)</text>
+        <text x="255" y="78" font-size="12.5" fill="#475569">收集載子 (collect carriers)</text>
+        <rect x="110" y="136" width="130" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="175" y="158" text-anchor="middle" font-size="17" font-weight="700" fill="#991b1b">p</text>
+        <line x1="110" y1="152" x2="72" y2="152" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="68" cy="152" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <text x="60" y="157" text-anchor="end" font-size="14" font-weight="700" fill="#991b1b">Base</text>
+        <line x1="246" y1="152" x2="270" y2="152" stroke="#dc2626" stroke-width="1.8"/>
+        <polygon points="243,152 251,148 251,156" fill="#dc2626"/>
+        <text x="276" y="148" font-size="13.5" font-weight="700" fill="#b91c1c">通常很 thin (~100 Å)</text>
+        <text x="276" y="166" font-size="12" fill="#475569">控制載子通過的數量</text>
+        <rect x="110" y="168" width="130" height="58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="175" y="203" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">n<tspan dy="-6" font-size="13">+</tspan></text>
+        <line x1="175" y1="226" x2="175" y2="253" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="175" cy="257" r="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+        <line x1="246" y1="197" x2="270" y2="197" stroke="#1d4ed8" stroke-width="1.8"/>
+        <polygon points="243,197 251,193 251,201" fill="#1d4ed8"/>
+        <text x="276" y="194" font-size="13.5" font-weight="700" fill="#1d4ed8">doping 濃度高 (寫成 n⁺)</text>
+        <text x="276" y="212" font-size="12" fill="#475569">大量「電子 here」準備發射</text>
+        <text x="175" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Emitter (射極：emits carriers)</text>
+
+        <!-- Right: Symbol -->
+        <rect x="495" y="10" width="375" height="285" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="682" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">npn 電路符號與跨壓定義</text>
+        <line x1="635" y1="118" x2="635" y2="193" stroke="#0f172a" stroke-width="4"/>
+        <line x1="565" y1="156" x2="635" y2="156" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="561" cy="156" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="548" y="161" text-anchor="end" font-size="15" font-weight="700">B</text>
+        <line x1="635" y1="136" x2="682" y2="106" stroke="#0f172a" stroke-width="2.2"/>
+        <line x1="682" y1="106" x2="682" y2="68" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="682" cy="64" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="682" y="53" text-anchor="middle" font-size="15" font-weight="700">C</text>
+        <line x1="635" y1="174" x2="682" y2="204" stroke="#0f172a" stroke-width="2.2"/>
+        <polygon points="682,204 664,201 672,189" fill="#1d4ed8"/>
+        <line x1="682" y1="204" x2="682" y2="242" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="682" cy="246" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="682" y="266" text-anchor="middle" font-size="15" font-weight="700">E</text>
+        <text x="652" y="90" font-size="13" font-weight="700" fill="#047857">+</text>
+        <text x="615" y="112" font-size="13.5" font-weight="700" fill="#047857">V<tspan dy="3" font-size="10">CB</tspan></text>
+        <text x="588" y="144" font-size="15" font-weight="700" fill="#047857">−</text>
+        <text x="588" y="178" font-size="13" font-weight="700" fill="#b45309">+</text>
+        <text x="605" y="203" font-size="13.5" font-weight="700" fill="#b45309">V<tspan dy="3" font-size="10">BE</tspan></text>
+        <text x="655" y="230" font-size="15" font-weight="700" fill="#b45309">−</text>
+        <text x="712" y="90" font-size="13" font-weight="700" fill="#6d28d9">+</text>
+        <text x="712" y="158" font-size="14" font-weight="700" fill="#6d28d9">V<tspan dy="3" font-size="10">CE</tspan></text>
+        <text x="712" y="230" font-size="15" font-weight="700" fill="#6d28d9">−</text>
+        <path d="M 678 195 Q 745 188 765 213" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <text x="772" y="216" font-size="12.5" font-weight="700" fill="#1d4ed8">箭頭方向：</text>
+        <text x="772" y="234" font-size="12" fill="#1e3a8a">電子向上發射</text>
+        <text x="772" y="251" font-size="12" fill="#1e3a8a">傳統電流向下</text>
+      </svg>
+      <figcaption>
+        <strong>圖 2（11/23 筆記 P.1 中段 &amp; Fig. 4.4）：</strong>E 與 C 摻雜濃度與幾何面積完全不同，<strong>不可互換</strong>；<span class="math-inline">V<sub>E</sub>, V<sub>B</sub>, V<sub>C</sub></span> 絕對電位不重要，<strong>跨壓 <span class="math-inline">V<sub>BE</sub>, V<sub>CB</sub>, V<sub>CE</sub></span></strong> 才決定運作狀態（註：11/23 筆記中誤寫成兩個 <span class="math-inline">V<sub>CE</sub></span>，應為 <span class="math-inline">V<sub>BE</sub>, V<sub>CB</sub>, V<sub>CE</sub></span>）。
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Fig 4.5 -->
+  <section id="fig45" class="card card-d1" data-date="1123">
+    <h2 class="sec-title"><span class="sec-tag">11/23 筆記 P.1 下半</span>順道一提（關鍵伏筆）：Fig. 4.5 逆偏 pn 接面的「收集能力」</h2>
+    <figure class="diagram">
+      <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fig 4.5 逆偏 pn 接面收集注入電子">
+        <rect x="170" y="70" width="160" height="115" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+        <rect x="490" y="70" width="160" height="115" fill="#fee2e2" stroke="#1e293b" stroke-width="2"/>
+        <rect x="330" y="70" width="160" height="115" fill="#f1f5f9" stroke="#475569" stroke-width="2" stroke-dasharray="6,4"/>
+        <line x1="410" y1="70" x2="410" y2="185" stroke="#64748b" stroke-width="1.5"/>
+        <text x="250" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">n 區</text>
+        <text x="410" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">逆偏空乏區 (強電場)</text>
+        <text x="570" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#991b1b">p 區</text>
+        <g fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" font-size="13" font-weight="700" text-anchor="middle">
+          <circle cx="355" cy="95" r="10"/><text x="355" y="100" fill="#1d4ed8" stroke="none">+</text>
+          <circle cx="385" cy="95" r="10"/><text x="385" y="100" fill="#1d4ed8" stroke="none">+</text>
+          <circle cx="355" cy="128" r="10"/><text x="355" y="133" fill="#1d4ed8" stroke="none">+</text>
+          <circle cx="385" cy="128" r="10"/><text x="385" y="133" fill="#1d4ed8" stroke="none">+</text>
+          <circle cx="355" cy="160" r="10"/><text x="355" y="165" fill="#1d4ed8" stroke="none">+</text>
+          <circle cx="385" cy="160" r="10"/><text x="385" y="165" fill="#1d4ed8" stroke="none">+</text>
+        </g>
+        <g fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" font-size="15" font-weight="700" text-anchor="middle">
+          <circle cx="435" cy="95" r="10"/><text x="435" y="100" fill="#dc2626" stroke="none">−</text>
+          <circle cx="465" cy="95" r="10"/><text x="465" y="100" fill="#dc2626" stroke="none">−</text>
+          <circle cx="435" cy="128" r="10"/><text x="435" y="133" fill="#dc2626" stroke="none">−</text>
+          <circle cx="465" cy="128" r="10"/><text x="465" y="133" fill="#dc2626" stroke="none">−</text>
+          <circle cx="435" cy="160" r="10"/><text x="435" y="165" fill="#dc2626" stroke="none">−</text>
+          <circle cx="465" cy="160" r="10"/><text x="465" y="165" fill="#dc2626" stroke="none">−</text>
+        </g>
+        <line x1="350" y1="205" x2="462" y2="205" stroke="#6d28d9" stroke-width="3"/>
+        <polygon points="472,205 458,198 458,212" fill="#6d28d9"/>
+        <text x="410" y="224" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6d28d9">空乏區內建＋逆偏強電場 E (由 n 指向 p)</text>
+        <circle cx="510" cy="30" r="13" fill="#1d4ed8"/>
+        <text x="510" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">e⁻</text>
+        <text x="530" y="34" font-size="13" font-weight="700" fill="#b91c1c">外部注入的電子 (p 區的少數載子)</text>
+        <path d="M 505 44 Q 495 80 480 112 L 265 112" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,3"/>
+        <polygon points="255,112 270,105 270,119" fill="#dc2626"/>
+        <rect x="200" y="88" width="118" height="20" rx="5" fill="#fff" opacity="0.9"/>
+        <text x="259" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">受力 F = −qE 往左掃！</text>
+        <line x1="170" y1="128" x2="120" y2="128" stroke="#1e293b" stroke-width="2"/>
+        <line x1="120" y1="128" x2="120" y2="245" stroke="#1e293b" stroke-width="2"/>
+        <line x1="120" y1="245" x2="395" y2="245" stroke="#1e293b" stroke-width="2"/>
+        <line x1="395" y1="232" x2="395" y2="258" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="383" y="238" font-size="14" font-weight="700" fill="#dc2626">+</text>
+        <line x1="406" y1="238" x2="406" y2="252" stroke="#1e293b" stroke-width="4.5"/>
+        <text x="415" y="238" font-size="16" font-weight="700" fill="#1d4ed8">−</text>
+        <text x="401" y="262" text-anchor="middle" font-size="13" font-weight="700" dy="2">V<tspan dy="2" font-size="10">R</tspan></text>
+        <line x1="406" y1="245" x2="700" y2="245" stroke="#1e293b" stroke-width="2"/>
+        <line x1="700" y1="245" x2="700" y2="128" stroke="#1e293b" stroke-width="2"/>
+        <line x1="700" y1="128" x2="650" y2="128" stroke="#1e293b" stroke-width="2"/>
+      </svg>
+      <figcaption>
+        <strong>圖 3（11/23 筆記 P.1 下半 &amp; Fig. 4.5）：</strong>逆偏阻擋多數載子，但空乏區由 <span class="math-inline">n → p</span> 的強電場 <span class="math-inline">E</span> 會對注入的少數載子電子施加 <span class="math-inline">F = −qE</span>，瞬間把它們<strong>collect（收集）到 n 端</strong>！
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 4.3 (11/23) -->
+  <section id="sec43" class="card card-d1" data-date="1123">
+    <h2 class="sec-title"><span class="sec-tag">11/23 筆記 P.2 全頁</span>§4.3 Operation of BJT in Active Mode（主動區與慢動作分解）</h2>
+    <div class="grid-2">
+      <div class="subcard">
+        <h4>⚡ 主動區條件（Active Mode）</h4>
+        <div class="math-box" style="text-align:left; padding:10px 14px;">
+          • <strong>B-E 順偏：</strong> V<sub>BE</sub> &gt; 0<br/>
+          • <strong>B-C 逆偏：</strong> V<sub>BC</sub> &lt; 0（即 V<sub>C</sub> &gt; V<sub>B</sub>）
+        </div>
+        <p style="margin:6px 0 0; font-size:0.93rem;">
+          實例：<span class="math-inline">V<sub>BE</sub> = 0.8V, V<sub>CE</sub> = 1V</span> ⇒ C 比 B 高 <span class="math-inline">0.2V</span>（B-C 逆偏 <span class="math-inline">0.2V</span>），操作在主動區。
+        </p>
+      </div>
+      <div class="subcard">
+        <h4>🚫 為什麼不能簡化成兩顆背對背二極體？（Fig. 4.6b）</h4>
+        <p style="margin:0; font-size:0.93rem;">
+          若只是兩顆獨立二極體共陽極相接，上方逆偏二極體電流過不去（<span class="math-inline">I<sub>2</sub> = 0</span>）。真實 BJT 因共用<strong>極薄基極（~100 Å）</strong>，讓 BE 注入的電子直接衝到 BC 空乏區被收集，產生全新的電晶體耦合效應。
+        </p>
+      </div>
+    </div>
+
+    <h3>Operation 慢動作分解圖（互動切換：1/3 → 2/3 → 3/3）</h3>
+    <div class="step-controls">
+      <button class="step-btn active" onclick="showStep(1)">步驟 1/3：BE 順偏發射</button>
+      <button class="step-btn" onclick="showStep(2)">步驟 2/3：e⁻ 衝到 BC 空乏區</button>
+      <button class="step-btn" onclick="showStep(3)">步驟 3/3：BC 空乏區推一把</button>
+      <button class="step-btn" onclick="showStep(0)">全部並排檢視</button>
+    </div>
+
+    <div id="step-1" class="step-panel active">
+      <figure class="diagram">
+        <svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="慢動作 1/3 BE順偏">
+          <rect x="20" y="10" width="740" height="200" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="40" y="35" font-size="15" font-weight="700" fill="#1e3a8a">步驟 1/3：B-E 接面順偏（V<tspan dy="3" font-size="11">BE</tspan><tspan dy="-3"> = 0.8V）→ 重摻雜射極大量發射電子</tspan></text>
+          <rect x="180" y="52" width="150" height="44" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <text x="315" y="79" text-anchor="end" font-size="14" font-weight="700" fill="#1e3a8a">n (C)</text>
+          <rect x="180" y="96" width="150" height="32" fill="#fee2e2" stroke="#1e293b" stroke-width="2"/>
+          <text x="315" y="118" text-anchor="end" font-size="14" font-weight="700" fill="#991b1b">p (B)</text>
+          <rect x="180" y="128" width="150" height="46" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
+          <text x="315" y="157" text-anchor="end" font-size="15" font-weight="700" fill="#0f172a">n⁺ (E)</text>
+          <path d="M 248 164 L 248 114 L 238 114 L 258 98 L 278 114 L 268 114 L 268 164 Z" fill="#1d4ed8" opacity="0.88"/>
+          <text x="258" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">e⁻</text>
+          <path d="M 206 104 L 206 151 L 200 151 L 210 165 L 220 151 L 214 151 L 214 104 Z" fill="#dc2626" opacity="0.85"/>
+          <text x="195" y="142" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">h⁺</text>
+          <rect x="410" y="60" width="330" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="426" y="86" font-size="14" font-weight="700" fill="#1e3a8a">讓 Emitter doping 遠高於 Base</text>
+          <text x="426" y="112" font-size="13.5" fill="#1d4ed8" font-weight="700">• 電子 E→B（粗箭頭）≫ 電洞 B→E（細箭頭）</text>
+          <text x="426" y="138" font-size="14" font-weight="700" fill="#0f172a">⇒ J<tspan dy="3" font-size="10">n|dif</tspan><tspan dy="-3"> ≫ J</tspan><tspan dy="3" font-size="10">p|dif</tspan></text>
+          <text x="426" y="164" font-size="12.5" fill="#475569">確保發射效率高、基極浪費的電洞極少。</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div id="step-2" class="step-panel">
+      <figure class="diagram">
+        <svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="慢動作 2/3 電子衝到BC空乏區">
+          <rect x="20" y="10" width="740" height="200" rx="10" fill="#f8fafc" stroke="#fcd34d" stroke-width="1.5"/>
+          <text x="40" y="35" font-size="15" font-weight="700" fill="#92400e">步驟 2/3：Base 極薄 → 電子流一下子就衝到 B-C 空乏區邊界</text>
+          <rect x="180" y="52" width="150" height="44" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="180" y="96" width="150" height="32" fill="#fee2e2" stroke="#1e293b" stroke-width="2"/>
+          <rect x="180" y="128" width="150" height="46" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
+          <rect x="180" y="80" width="150" height="26" fill="#fef3c7" fill-opacity="0.8" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <text x="342" y="96" font-size="12" font-weight="700" fill="#b45309">← BC 逆偏空乏區</text>
+          <path d="M 246 164 L 246 108 L 236 108 L 256 92 L 276 108 L 266 108 L 266 164 Z" fill="#1d4ed8" opacity="0.9"/>
+          <text x="256" y="141" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">e⁻</text>
+          <path d="M 206 108 L 206 151 L 200 151 L 210 164 L 220 151 L 214 151 L 214 108 Z" fill="#dc2626" opacity="0.8"/>
+          <rect x="440" y="60" width="300" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="456" y="88" font-size="14" font-weight="700" fill="#92400e">為何 Base 必須很 thin (~100 Å)？</text>
+          <text x="456" y="116" font-size="13.5" fill="#1e293b">• 電子剛進入 p 區，幾乎來不及與電洞</text>
+          <text x="466" y="138" font-size="13.5" fill="#1e293b">復合，就靠擴散衝抵 BC 空乏區邊界！</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div id="step-3" class="step-panel">
+      <figure class="diagram">
+        <svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="慢動作 3/3 BC空乏區推一把">
+          <rect x="20" y="10" width="740" height="200" rx="10" fill="#f8fafc" stroke="#6ee7b7" stroke-width="1.5"/>
+          <text x="40" y="35" font-size="15" font-weight="700" fill="#065f46">步驟 3/3：BC 空乏區強電場推一把 → C 端成功收集電子流！</text>
+          <rect x="180" y="52" width="150" height="44" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="180" y="96" width="150" height="32" fill="#fee2e2" stroke="#1e293b" stroke-width="2"/>
+          <rect x="180" y="128" width="150" height="46" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
+          <rect x="180" y="80" width="150" height="26" fill="#fef3c7" fill-opacity="0.8" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <path d="M 246 164 L 246 68 L 234 68 L 256 50 L 278 68 L 266 68 L 266 164 Z" fill="#047857" opacity="0.92"/>
+          <text x="256" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">e⁻ 掃進 C!</text>
+          <path d="M 206 108 L 206 151 L 200 151 L 210 164 L 220 151 L 214 151 L 214 108 Z" fill="#dc2626" opacity="0.8"/>
+          <rect x="425" y="60" width="315" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="441" y="88" font-size="14" font-weight="700" fill="#065f46">呼應 Fig. 4.5：逆偏 pn 能收集電子</text>
+          <text x="441" y="116" font-size="13.5" fill="#1e293b">• BC 空乏區強電場將抵達的電子掃入 C 端</text>
+          <text x="441" y="142" font-size="13.5" font-weight="700" fill="#047857">⇒ C 端接到電子流，形成集極電流 I<tspan dy="3" font-size="10">C</tspan></text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- DATE 2: 2026.11.30 -->
+  <!-- ===================================================================== -->
+  <div id="date-1130" class="date-banner banner-d2" data-date="1130">
+    <h2>📅 2026.11.30 上課筆記範圍（最新進度！）</h2>
+    <span class="scope-pill">§4.3.1 集極電流 ｜ §4.3.2 基/射極電流 ｜ §4.4.1 大訊號 ｜ §4.4.3 轉導 g<sub>m</sub> ｜ §4.4.4 小訊號模型（筆記 4 頁）</span>
+  </div>
+
+  <!-- Section 4.3.1 -->
+  <section id="sec431" class="card card-d2" data-date="1130">
+    <h2 class="sec-title"><span class="sec-tag tag-d2">11/30 筆記 P.1</span>§4.3.1 少數載子分布與集極電流 I<sub>C</sub>（理想電流源證明）</h2>
+    <p>
+      上次（11/23）我們定性地看懂了電子從 E→B→C 的三步驟。今天（11/30）教授馬上進入<strong>定量推導</strong>：這股電子流到底有多大？它和 <span class="math-inline">V<sub>BE</sub></span>、<span class="math-inline">V<sub>CE</sub></span> 有什麼數學關係？
+    </p>
+
+    <h3>1. 基極內的少數載子分布情形（課本 Fig. 4.8）</h3>
+    <figure class="diagram">
+      <svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="基極內電子線性濃度分布圖與I_C推導">
+        <!-- Left: Physical BJT + Carrier Density Profile -->
+        <rect x="14" y="12" width="446" height="246" rx="10" fill="#f8fafc" stroke="#99f6e4" stroke-width="1.5"/>
+        <text x="237" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">基極內少數載子 (e⁻) 呈現線性濃度梯度</text>
+
+        <!-- BJT Layers -->
+        <rect x="75" y="55" width="150" height="52" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+        <text x="90" y="84" font-size="14" font-weight="700" fill="#1e3a8a">n (C)</text>
+        <rect x="75" y="107" width="150" height="58" fill="#fee2e2" stroke="#1e293b" stroke-width="2"/>
+        <text x="90" y="138" font-size="14" font-weight="700" fill="#991b1b">p (Base, 寬度 W<tspan dy="3" font-size="10">B</tspan><tspan dy="-3">)</tspan></text>
+        <rect x="75" y="165" width="150" height="52" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
+        <text x="90" y="196" font-size="15" font-weight="700" fill="#0f172a">n⁺ (E)</text>
+
+        <!-- Depletion dashed lines -->
+        <line x1="75" y1="100" x2="225" y2="100" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="75" y1="115" x2="225" y2="115" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="75" y1="158" x2="225" y2="158" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+        <!-- Axes: Vertical = x (position), Horizontal going LEFT = density -->
+        <!-- Vertical axis on right edge of BJT -->
+        <line x1="252" y1="226" x2="252" y2="52" stroke="#dc2626" stroke-width="2"/>
+        <polygon points="252,44 247,54 257,54" fill="#dc2626"/>
+        <text x="262" y="58" font-size="13" font-weight="700" fill="#dc2626">位置 x</text>
+
+        <!-- Horizontal density axis going left from x-axis -->
+        <line x1="252" y1="226" x2="72" y2="226" stroke="#dc2626" stroke-width="2"/>
+        <polygon points="64,226 74,221 74,231" fill="#dc2626"/>
+        <text x="155" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">← 電子濃度 density n(x)</text>
+
+        <!-- x1 and x2 marks -->
+        <line x1="225" y1="115" x2="258" y2="115" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="264" y="120" font-size="13" font-weight="700" fill="#dc2626">x<tspan dy="3" font-size="10">2</tspan><tspan dy="-3"> (n→0)</tspan></text>
+        <line x1="225" y1="158" x2="258" y2="158" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="264" y="163" font-size="13" font-weight="700" fill="#1d4ed8">x<tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> (高濃度 Δn)</tspan></text>
+
+        <!-- Linear Gradient Line in Base! From (x1, high density at x=120) to (x2, 0 density at x=225) -->
+        <polygon points="225,158 118,158 225,115" fill="#3b82f6" fill-opacity="0.22"/>
+        <line x1="118" y1="158" x2="225" y2="115" stroke="#1d4ed8" stroke-width="3.2"/>
+        <circle cx="118" cy="158" r="4" fill="#1d4ed8"/>
+        <circle cx="225" cy="115" r="4" fill="#dc2626"/>
+        <text x="165" y="151" font-size="12" font-weight="700" fill="#1e3a8a">線性斜率!</text>
+
+        <!-- Callout annotations inside left box -->
+        <text x="264" y="88" font-size="12" fill="#0f766e" font-weight="700">一到 x₂ 就被 BC 電場</text>
+        <text x="264" y="103" font-size="12" fill="#0f766e" font-weight="700">掃去 C ⇒ 濃度歸零！</text>
+        <text x="264" y="185" font-size="12" fill="#1e3a8a" font-weight="700">n⁺ 射極電子極多</text>
+        <text x="264" y="200" font-size="12" fill="#1e3a8a" font-weight="700">大量擴散過來到 x₁</text>
+
+        <!-- Right: Flow Logic Chain -->
+        <rect x="478" y="12" width="368" height="246" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="662" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">從「濃度梯度」到「集極電流 I<tspan dy="3" font-size="11">C</tspan><tspan dy="-3">」的因果鏈</tspan></text>
+
+        <rect x="502" y="54" width="320" height="36" rx="7" fill="#fff" stroke="#0d9488"/>
+        <text x="662" y="77" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">① Base 內有電子濃度梯度 (dn/dx ≠ 0)</text>
+
+        <text x="662" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">↓ 擴散定律 J<tspan dy="2" font-size="10">n</tspan><tspan dy="-2"> = q D</tspan><tspan dy="2" font-size="10">n</tspan><tspan dy="-2"> (dn/dx)</tspan></text>
+
+        <rect x="502" y="114" width="320" height="36" rx="7" fill="#fff" stroke="#0d9488"/>
+        <text x="662" y="137" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">② 產生穩定的電子流 (由 E → B → C 向上)</text>
+
+        <text x="662" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">↓ 電子帶負電，傳統電流方向相反！</text>
+
+        <rect x="502" y="174" width="320" height="68" rx="7" fill="#115e59"/>
+        <text x="662" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#ccfbf1">③ 形成由 C 流入的集極電流 I<tspan dy="3" font-size="10">C</tspan></text>
+        <text x="662" y="226" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">I<tspan dy="3" font-size="11">C</tspan><tspan dy="-3"> = I</tspan><tspan dy="3" font-size="11">S</tspan><tspan dy="-3"> exp(V</tspan><tspan dy="3" font-size="11">BE</tspan><tspan dy="-3"> / V</tspan><tspan dy="3" font-size="11">T</tspan><tspan dy="-3">)</tspan></text>
+      </svg>
+      <figcaption>
+        <strong>圖 6（11/30 筆記 P.1 上半 &amp; Fig. 4.8）：</strong>因為基極內幾乎沒有電場（漂移可忽略），電子完全靠「<span class="math-inline">x<sub>1</sub></span> 高濃度 → <span class="math-inline">x<sub>2</sub></span> 零濃度」的<strong>線性濃度梯度（Linear Gradient）</strong>擴散到集極！
+      </figcaption>
+    </figure>
+
+    <div class="math-box">
+      <strong>核心公式 (4.9) &amp; (4.10)（當 V<sub>BE</sub> ≫ V<sub>T</sub> ≈ 26 mV 時）：</strong><br/><br/>
+      I<sub>C</sub> = I<sub>S</sub> exp<span style="font-size:1.25em;">(</span><span class="frac"><span class="num">V<sub>BE</sub></span><span class="den">V<sub>T</sub></span></span><span style="font-size:1.25em;">)</span>
+      &nbsp;&nbsp;&nbsp;,&nbsp;&nbsp;&nbsp;
+      where &nbsp; I<sub>S</sub> = <span class="frac"><span class="num">A<sub>E</sub> q D<sub>n</sub> n<sub>i</sub><sup>2</sup></span><span class="den">N<sub>B</sub> W<sub>B</sub></span></span>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-title">✏️ 教授貼心勘誤（11/30 筆記 P.1）：</span>
+      筆記中先寫了 <span class="math-inline">I<sub>C</sub> = I<sub>S</sub> exp(V<sub>D</sub>/V<sub>T</sub> − 1)</span>，小心括號位置喔！<span class="math-inline">−1</span> 是在<strong>指數外面</strong>，正確寫法是 <strong><span class="math-inline">I<sub>C</sub> = I<sub>S</sub> (exp(V<sub>BE</sub>/V<sub>T</sub>) − 1)</span></strong>；因為主動區 <span class="math-inline">V<sub>BE</sub> ≈ 0.7~0.8V ≫ 26mV</span>，所以 <span class="math-inline">exp(V<sub>BE</sub>/V<sub>T</sub>) ≫ 1</span>，才直接省略 <span class="math-inline">−1</span> 得到 (4.9)！
+    </div>
+
+    <h3>2. 重要特性：V<sub>CE</sub> 和 I<sub>C</sub> 無關！BJT 是理想電流源（課本 Fig. 4.11）</h3>
+    <figure class="diagram">
+      <svg viewBox="0 0 860 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IC vs VBE 與 IC vs VCE 特性曲線及理想電流源等效">
+        <!-- Plot 1: IC vs VBE -->
+        <rect x="12" y="10" width="230" height="215" rx="10" fill="#fff" stroke="#cbd5e1"/>
+        <text x="127" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">I<tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> vs. V</tspan><tspan dy="3" font-size="10">BE</tspan><tspan dy="-3">（指數上升）</tspan></text>
+        <line x1="48" y1="185" x2="215" y2="185" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="222,185 213,180 213,190" fill="#1e293b"/>
+        <line x1="48" y1="185" x2="48" y2="55" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="48,48 43,57 53,57" fill="#1e293b"/>
+        <text x="42" y="58" text-anchor="end" font-size="13" font-weight="700">I<tspan dy="3" font-size="10">C</tspan></text>
+        <text x="215" y="205" text-anchor="end" font-size="13" font-weight="700">V<tspan dy="3" font-size="10">BE</tspan></text>
+        <path d="M 52 183 Q 145 182 170 142 T 202 64" fill="none" stroke="#0f766e" stroke-width="3"/>
+        <text x="128" y="102" font-size="12" font-weight="700" fill="#0f766e">跟二極體很像</text>
+
+        <!-- Plot 2: IC vs VCE -->
+        <rect x="256" y="10" width="286" height="215" rx="10" fill="#fff" stroke="#cbd5e1"/>
+        <text x="399" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">I<tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> vs. V</tspan><tspan dy="3" font-size="10">CE</tspan><tspan dy="-3">（水平線＝與 V</tspan><tspan dy="3" font-size="10">CE</tspan><tspan dy="-3"> 無關）</tspan></text>
+        <line x1="322" y1="185" x2="515" y2="185" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="522,185 513,180 513,190" fill="#1e293b"/>
+        <line x1="322" y1="185" x2="322" y2="55" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="322,48 317,57 327,57" fill="#1e293b"/>
+        <text x="316" y="58" text-anchor="end" font-size="13" font-weight="700">I<tspan dy="3" font-size="10">C</tspan></text>
+        <text x="515" y="205" text-anchor="end" font-size="13" font-weight="700">V<tspan dy="3" font-size="10">CE</tspan></text>
+        <!-- V1 vertical dashed line -->
+        <line x1="376" y1="185" x2="376" y2="95" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="376" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">V<tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> (=V</tspan><tspan dy="3" font-size="10">BE</tspan><tspan dy="-3">)</tspan></text>
+        <!-- Horizontal IC line -->
+        <line x1="322" y1="95" x2="376" y2="95" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="376" y1="95" x2="508" y2="95" stroke="#1d4ed8" stroke-width="3.2"/>
+        <text x="316" y="99" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4ed8">I<tspan dy="2" font-size="9">S</tspan><tspan dy="-2">e</tspan><tspan dy="-5" font-size="9">V1/VT</tspan></text>
+        <text x="444" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">Forward Active Region</text>
+        <text x="444" y="116" text-anchor="middle" font-size="11.5" fill="#475569">V<tspan dy="2" font-size="9">CE</tspan><tspan dy="-2"> ≥ V</tspan><tspan dy="2" font-size="9">1</tspan><tspan dy="-2"> ⇒ V</tspan><tspan dy="2" font-size="9">CB</tspan><tspan dy="-2"> ≥ 0 (逆偏)</tspan></text>
+
+        <!-- Plot 3: Ideal Current Source Equivalence -->
+        <rect x="556" y="10" width="292" height="215" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+        <text x="702" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">固定 V<tspan dy="3" font-size="10">BE</tspan><tspan dy="-3">=V</tspan><tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> ⇒ 等效理想電流源</tspan></text>
+        <!-- BJT in dashed box -->
+        <rect x="572" y="64" width="106" height="114" rx="6" fill="#fff" stroke="#64748b" stroke-dasharray="5,3"/>
+        <line x1="636" y1="98" x2="636" y2="140" stroke="#0f172a" stroke-width="3.5"/>
+        <line x1="600" y1="119" x2="636" y2="119" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="636" y1="108" x2="660" y2="90" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="660" y1="90" x2="660" y2="52" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="660" cy="50" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="670" y="55" font-size="12" font-weight="700">C</text>
+        <line x1="636" y1="130" x2="660" y2="148" stroke="#0f172a" stroke-width="1.8"/>
+        <polygon points="660,148 648,146 654,138" fill="#0f172a"/>
+        <line x1="660" y1="148" x2="660" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="650" y1="168" x2="670" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+        <!-- V1 battery -->
+        <line x1="600" y1="119" x2="600" y2="138" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="590" y1="138" x2="610" y2="138" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="594" y1="145" x2="606" y2="145" stroke="#0f172a" stroke-width="3.5"/>
+        <line x1="600" y1="145" x2="600" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="590" y1="168" x2="610" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="586" y="146" text-anchor="end" font-size="11.5" font-weight="700">V<tspan dy="2" font-size="9">1</tspan></text>
+
+        <!-- Arrow => -->
+        <text x="706" y="128" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">⇒</text>
+
+        <!-- Ideal Current Source -->
+        <line x1="775" y1="52" x2="775" y2="95" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="775" cy="50" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="775" cy="118" r="22" fill="#fff" stroke="#0f766e" stroke-width="2.2"/>
+        <line x1="775" y1="104" x2="775" y2="130" stroke="#0f766e" stroke-width="2.4"/>
+        <polygon points="775,134 769,124 781,124" fill="#0f766e"/>
+        <line x1="775" y1="140" x2="775" y2="168" stroke="#0f172a" stroke-width="2"/>
+        <line x1="763" y1="168" x2="787" y2="168" stroke="#0f172a" stroke-width="2"/>
+        <text x="775" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">V<tspan dy="2" font-size="9">C</tspan><tspan dy="-2"> 怎麼變都不影響 I</tspan><tspan dy="2" font-size="9">C</tspan></text>
+      </svg>
+      <figcaption>
+        <strong>圖 7（11/30 筆記 P.1 下半 &amp; Fig. 4.11）：</strong>只要 <span class="math-inline">V<sub>CE</sub> ≥ V<sub>BE</sub></span>（確保 B-C 接面維持逆偏，即 <span class="math-inline">V<sub>CB</sub> ≥ 0</span>），<span class="math-inline">I<sub>C</sub></span> 就只取決於 <span class="math-inline">V<sub>BE</sub></span>，呈現一條完美水平線，成為一個<strong>理想電流源</strong>！（註：筆記中 <span class="math-inline">V<sub>CB</sub></span> 下方將 C 標為 <span class="math-inline">n<sup>+</sup></span>，實際上 C 是輕摻雜 <span class="math-inline">n</span>，E 才是重摻雜 <span class="math-inline">n<sup>+</sup></span>。）
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 4.3.2 -->
+  <section id="sec432" class="card card-d2" data-date="1130">
+    <h2 class="sec-title"><span class="sec-tag tag-d2">11/30 筆記 P.1 底 ~ P.2</span>§4.3.2 Base and Emitter Current（基極電流成因、β 與 KCL）</h2>
+    <p>
+      對應課本 <strong>Section 4.3.2 (Fig. 4.12)</strong>。既然電子大部分都跑去 C 端變成 <span class="math-inline">I<sub>C</sub></span> 了，那為什麼基極還會有電流 <span class="math-inline">I<sub>B</sub></span>？而且為什麼 <span class="math-inline">I<sub>C</sub></span> 會剛好跟 <span class="math-inline">I<sub>B</sub></span> 成<strong>固定比例</strong>？
+    </p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 860 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="基極電流IB的兩個來源與KCL三端電流圖">
+        <!-- Left: BJT internal carrier flow -->
+        <rect x="14" y="10" width="390" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="209" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">基極電流 I<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> 的兩大物理來源（Fig. 4.12）</tspan></text>
+
+        <!-- BJT block -->
+        <rect x="135" y="64" width="160" height="42" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+        <text x="285" y="88" text-anchor="end" font-size="13.5" font-weight="700" fill="#1e3a8a">n (C)</text>
+        <rect x="135" y="106" width="160" height="44" fill="#fee2e2" stroke="#1e293b" stroke-width="2"/>
+        <text x="285" y="132" text-anchor="end" font-size="13.5" font-weight="700" fill="#991b1b">p (B)</text>
+        <rect x="135" y="150" width="160" height="42" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
+        <text x="285" y="176" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">n⁺ (E)</text>
+
+        <!-- Main electron arrow E -> C -->
+        <path d="M 222 184 L 222 86 L 210 86 L 234 66 L 258 86 L 246 86 L 246 184 Z" fill="#1d4ed8" opacity="0.88"/>
+        <text x="234" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">大量 e⁻</text>
+
+        <!-- Hole path 1: B -> E reverse injection -->
+        <path d="M 142 124 L 166 124 L 166 168 L 160 168 L 171 184 L 182 168 L 176 168 L 176 116 L 142 116 Z" fill="#dc2626" opacity="0.88"/>
+        <text x="158" y="176" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">① h⁺ 逆注入</text>
+
+        <!-- Hole path 2: B recombination with e- -->
+        <path d="M 176 124 L 204 124 L 204 118 L 216 128 L 204 138 L 204 132 L 176 132 Z" fill="#f59e0b"/>
+        <text x="196" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">② 復合</text>
+
+        <!-- External terminal currents (Red) -->
+        <!-- IC going IN to C -->
+        <line x1="234" y1="64" x2="234" y2="46" stroke="#dc2626" stroke-width="2.2"/>
+        <line x1="234" y1="46" x2="320" y2="46" stroke="#dc2626" stroke-width="2.2"/>
+        <polygon points="262,46 272,41 272,51" fill="#dc2626"/>
+        <text x="330" y="51" font-size="13.5" font-weight="700" fill="#dc2626">I<tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> (流入)</tspan></text>
+
+        <!-- IB going IN to B -->
+        <line x1="64" y1="126" x2="135" y2="126" stroke="#dc2626" stroke-width="2.2"/>
+        <polygon points="115,126 105,121 105,131" fill="#dc2626"/>
+        <text x="58" y="122" text-anchor="end" font-size="13.5" font-weight="700" fill="#dc2626">I<tspan dy="3" font-size="10">B</tspan></text>
+        <text x="58" y="138" text-anchor="end" font-size="11" fill="#475569">(補電洞)</text>
+
+        <!-- IE going OUT of E -->
+        <line x1="234" y1="192" x2="234" y2="225" stroke="#dc2626" stroke-width="2.2"/>
+        <polygon points="234,225 229,215 239,215" fill="#dc2626"/>
+        <text x="246" y="216" font-size="13.5" font-weight="700" fill="#dc2626">I<tspan dy="3" font-size="10">E</tspan><tspan dy="-3"> = I</tspan><tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> + I</tspan><tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> (流出)</tspan></text>
+
+        <!-- Right: Two Reasons + Equations -->
+        <rect x="422" y="10" width="424" height="225" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+        <text x="634" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">為何 I<tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> 與 I</tspan><tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> 永遠成固定比例（I</tspan><tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> = β I</tspan><tspan dy="3" font-size="10">B</tspan><tspan dy="-3">）？</tspan></text>
+
+        <rect x="440" y="48" width="388" height="72" rx="8" fill="#fff" stroke="#cbd5e1"/>
+        <text x="454" y="70" font-size="13" font-weight="700" fill="#b91c1c">理由 ①：BE 本質就是順偏 pn 接面（Ch.2 Eq. 2.99）</text>
+        <text x="454" y="90" font-size="12.5" fill="#1e293b">電子擴散項 [D<tspan dy="2" font-size="9">n</tspan><tspan dy="-2">/(N</tspan><tspan dy="2" font-size="9">A</tspan><tspan dy="-2">L</tspan><tspan dy="2" font-size="9">n</tspan><tspan dy="-2">)] 與電洞擴散項 [D</tspan><tspan dy="2" font-size="9">p</tspan><tspan dy="-2">/(N</tspan><tspan dy="2" font-size="9">D</tspan><tspan dy="-2">L</tspan><tspan dy="2" font-size="9">p</tspan><tspan dy="-2">)] 之比值，</tspan></text>
+        <text x="454" y="108" font-size="12.5" fill="#1e293b">完全由製程摻雜濃度固定（例：每射 200 顆 e⁻，須補 1 顆 h⁺）。</text>
+
+        <rect x="440" y="128" width="388" height="54" rx="8" fill="#fff" stroke="#cbd5e1"/>
+        <text x="454" y="150" font-size="13" font-weight="700" fill="#b45309">理由 ②：基極內的電子—電洞復合 (Recombination)</text>
+        <text x="454" y="170" font-size="12.5" fill="#1e293b">I<tspan dy="2" font-size="9">C</tspan><tspan dy="-2"> 越大 → 穿過基極的電子越多 → 撞上復合的電洞也按比例增加！</tspan></text>
+
+        <text x="634" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">結論：I<tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> = β I</tspan><tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> （電流增益 β 典型值：50 ~ 200）</tspan></text>
+      </svg>
+      <figcaption>
+        <strong>圖 8（11/30 筆記 P.1 底 ~ P.2 &amp; Fig. 4.12）：</strong>基極電流 <span class="math-inline">I<sub>B</sub></span> 負責補充「① 逆注入射極的電洞」＋「② 在基極內與電子復合掉的電洞」。兩者皆與 <span class="math-inline">I<sub>C</sub></span> 成正比，因此 <span class="math-inline">I<sub>C</sub> = β I<sub>B</sub></span>。
+      </figcaption>
+    </figure>
+
+    <div class="callout callout-warn">
+      <span class="callout-title">✏️ 教授重要勘誤（11/30 筆記 P.2 中段三條公式）：</span>
+      你在 P.2 整理三端電流時，第二行不小心把 <span class="math-inline">I<sub>B</sub></span> 寫成 <span class="math-inline">I<sub>S</sub></span>、第三行把 <span class="math-inline">I<sub>E</sub></span> 寫成 <span class="math-inline">I<sub>B</sub></span> 了！請務必更正為下方課本標準三式（Eq. 4.23 ~ 4.25）：
+    </div>
+
+    <div class="math-box" style="text-align:left; padding:16px 24px;">
+      <strong>由 KCL：</strong> I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub> = I<sub>C</sub> (1 + 1/β) = <span class="frac"><span class="num">β + 1</span><span class="den">β</span></span> I<sub>C</sub><br/><br/>
+      ① <strong>集極電流：</strong> I<sub>C</sub> = I<sub>S</sub> exp(V<sub>BE</sub> / V<sub>T</sub>)<br/>
+      ② <strong>基極電流：</strong> I<sub>B</sub> = <span class="frac"><span class="num">1</span><span class="den">β</span></span> I<sub>S</sub> exp(V<sub>BE</sub> / V<sub>T</sub>)<br/>
+      ③ <strong>射極電流：</strong> I<sub>E</sub> = <span class="frac"><span class="num">β + 1</span><span class="den">β</span></span> I<sub>S</sub> exp(V<sub>BE</sub> / V<sub>T</sub>)<br/><br/>
+      <strong>補充參數 α（有些書會寫）：</strong> I<sub>C</sub> = <span class="frac"><span class="num">β</span><span class="den">β + 1</span></span> I<sub>E</sub> = α I<sub>E</sub>。當 β = 100 時，α = 100/101 ≈ 0.99 ⇒ 大部分時候可近似 <strong>I<sub>C</sub> ≈ I<sub>E</sub></strong>！
+    </div>
+  </section>
+
+  <!-- Section 4.4.1 & 4.4.3 -->
+  <section id="sec441" class="card card-d2" data-date="1130">
+    <h2 class="sec-title"><span class="sec-tag tag-d2">11/30 筆記 P.3</span>§4.4.1 大訊號模型與 §4.4.3 轉導 g<sub>m</sub> (Transconductance)</h2>
+    <p>
+      對應課本 <strong>§4.4.1 (Fig. 4.13)</strong> 與 <strong>§4.4.3 (Fig. 4.17 ~ 4.20)</strong>。有了三條精確電流公式後，我們就能畫出 BJT 的電路等效模型，並量化它「作為電壓控制電流源有多強」！
+    </p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 880 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大訊號模型與轉導gm圖解">
+        <!-- Box 1: Large-Signal Model -->
+        <rect x="10" y="10" width="295" height="265" rx="10" fill="#f8fafc" stroke="#99f6e4" stroke-width="1.5"/>
+        <text x="157" y="34" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">§4.4.1 大訊號模型 (Fig. 4.13)</text>
+
+        <!-- B terminal -->
+        <circle cx="38" cy="100" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="26" y="105" text-anchor="end" font-size="13.5" font-weight="700">B</text>
+        <line x1="42" y1="100" x2="108" y2="100" stroke="#0f172a" stroke-width="2"/>
+        <!-- BE Diode -->
+        <line x1="108" y1="100" x2="108" y2="122" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="96,122 120,122 108,144" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <line x1="96" y1="144" x2="120" y2="144" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="108" y1="144" x2="108" y2="176" stroke="#0f172a" stroke-width="2"/>
+        <text x="86" y="118" text-anchor="end" font-size="12" font-weight="700">+</text>
+        <text x="88" y="138" text-anchor="end" font-size="12.5" font-weight="700" fill="#b45309">V<tspan dy="2" font-size="9">BE</tspan></text>
+        <text x="86" y="156" text-anchor="end" font-size="14" font-weight="700">−</text>
+        <text x="58" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">I<tspan dy="2" font-size="9">B</tspan><tspan dy="-2">=(I</tspan><tspan dy="2" font-size="9">S</tspan><tspan dy="-2">/β)e</tspan><tspan dy="-4" font-size="8">VBE/VT</tspan></text>
+
+        <!-- C terminal & VCCS -->
+        <circle cx="272" cy="100" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="284" y="105" font-size="13.5" font-weight="700">C</text>
+        <line x1="268" y1="100" x2="196" y2="100" stroke="#0f172a" stroke-width="2"/>
+        <line x1="196" y1="100" x2="196" y2="112" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="196" cy="134" r="22" fill="#fff" stroke="#0f766e" stroke-width="2.2"/>
+        <line x1="196" y1="120" x2="196" y2="146" stroke="#0f766e" stroke-width="2.2"/>
+        <polygon points="196,150 190,141 202,141" fill="#0f766e"/>
+        <line x1="196" y1="156" x2="196" y2="176" stroke="#0f172a" stroke-width="2"/>
+        <text x="224" y="132" font-size="11.5" font-weight="700" fill="#0f766e">I<tspan dy="2" font-size="9">S</tspan><tspan dy="-2"> exp</tspan></text>
+        <text x="224" y="148" font-size="11" font-weight="700" fill="#0f766e">(V<tspan dy="2" font-size="8">BE</tspan><tspan dy="-2">/V</tspan><tspan dy="2" font-size="8">T</tspan><tspan dy="-2">)</tspan></text>
+
+        <!-- E terminal -->
+        <line x1="108" y1="176" x2="196" y2="176" stroke="#0f172a" stroke-width="2"/>
+        <line x1="152" y1="176" x2="152" y2="200" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="152" cy="204" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="166" y="210" font-size="13.5" font-weight="700">E</text>
+
+        <!-- Cause-Effect box -->
+        <rect x="22" y="224" width="271" height="38" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="157" y="241" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">因果鏈（必背！）</text>
+        <text x="157" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">V<tspan dy="2" font-size="9">BE</tspan><tspan dy="-2"> → 造成 I</tspan><tspan dy="2" font-size="9">C</tspan><tspan dy="-2"> → 比例 I</tspan><tspan dy="2" font-size="9">B</tspan><tspan dy="-2"> → 相加 I</tspan><tspan dy="2" font-size="9">E</tspan></text>
+
+        <!-- Box 2: gm on IC-VBE -->
+        <rect x="318" y="10" width="265" height="265" rx="10" fill="#fff" stroke="#cbd5e1"/>
+        <text x="450" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">g<tspan dy="3" font-size="10">m</tspan><tspan dy="-3"> 的幾何意義：I</tspan><tspan dy="3" font-size="10">C</tspan><tspan dy="-3">-V</tspan><tspan dy="3" font-size="10">BE</tspan><tspan dy="-3"> 切線斜率</tspan></text>
+        <line x1="358" y1="196" x2="554" y2="196" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="560,196 551,191 551,201" fill="#1e293b"/>
+        <line x1="358" y1="196" x2="358" y2="56" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="358,49 353,58 363,58" fill="#1e293b"/>
+        <text x="352" y="60" text-anchor="end" font-size="12.5" font-weight="700">I<tspan dy="2" font-size="9">C</tspan></text>
+        <text x="556" y="213" text-anchor="end" font-size="12.5" font-weight="700">V<tspan dy="2" font-size="9">BE</tspan></text>
+        <!-- Exp curve -->
+        <path d="M 362 194 Q 455 190 484 134 T 522 58" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+        <!-- Bias point (484, 134) -->
+        <line x1="358" y1="134" x2="484" y2="134" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <line x1="484" y1="196" x2="484" y2="134" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <circle cx="484" cy="134" r="4.5" fill="#dc2626"/>
+        <text x="352" y="138" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">I<tspan dy="2" font-size="9">C0</tspan></text>
+        <text x="484" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">V<tspan dy="2" font-size="9">BE0</tspan></text>
+        <!-- Tangent line -->
+        <line x1="452" y1="186" x2="514" y2="84" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+        <!-- Small wiggle on VBE -->
+        <path d="M 472 224 Q 478 232 484 224 T 496 224" fill="none" stroke="#0f766e" stroke-width="2"/>
+        <text x="484" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">小擾動 ±ΔV</text>
+        <!-- Output wiggle on IC -->
+        <path d="M 526 144 Q 532 122 538 144 T 550 124" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="546" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">±g<tspan dy="2" font-size="9">m</tspan><tspan dy="-2">ΔV</tspan></text>
+
+        <!-- Box 3: gm on IC-VCE -->
+        <rect x="596" y="10" width="274" height="265" rx="10" fill="#fff" stroke="#cbd5e1"/>
+        <text x="733" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">偏壓電流越大，g<tspan dy="3" font-size="10">m</tspan><tspan dy="-3"> 越大！(Fig. 4.20)</tspan></text>
+        <line x1="636" y1="215" x2="844" y2="215" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="850,215 841,210 841,220" fill="#1e293b"/>
+        <line x1="636" y1="215" x2="636" y2="56" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="636,49 631,58 641,58" fill="#1e293b"/>
+        <text x="630" y="60" text-anchor="end" font-size="12.5" font-weight="700">I<tspan dy="2" font-size="9">C</tspan></text>
+        <text x="846" y="232" text-anchor="end" font-size="12.5" font-weight="700">V<tspan dy="2" font-size="9">CE</tspan></text>
+
+        <!-- IC1 lines (small gap) -->
+        <line x1="652" y1="184" x2="778" y2="184" stroke="#1e293b" stroke-width="2"/>
+        <line x1="652" y1="170" x2="778" y2="170" stroke="#dc2626" stroke-width="2"/>
+        <text x="630" y="188" text-anchor="end" font-size="11.5" font-weight="700">I<tspan dy="2" font-size="9">C1</tspan></text>
+        <text x="783" y="188" font-size="10.5" fill="#475569">V<tspan dy="2" font-size="8">BE1</tspan></text>
+        <text x="783" y="172" font-size="10.5" fill="#dc2626">V<tspan dy="2" font-size="8">BE1</tspan><tspan dy="-2">+ΔV</tspan></text>
+        <text x="716" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">↑ g<tspan dy="2" font-size="8">m1</tspan><tspan dy="-2">ΔV (小)</tspan></text>
+
+        <!-- IC2 lines (large gap) -->
+        <line x1="652" y1="124" x2="778" y2="124" stroke="#1e293b" stroke-width="2"/>
+        <line x1="652" y1="78" x2="778" y2="78" stroke="#dc2626" stroke-width="2.4"/>
+        <text x="630" y="128" text-anchor="end" font-size="11.5" font-weight="700">I<tspan dy="2" font-size="9">C2</tspan></text>
+        <text x="783" y="128" font-size="10.5" fill="#475569">V<tspan dy="2" font-size="8">BE2</tspan></text>
+        <text x="783" y="82" font-size="10.5" fill="#dc2626">V<tspan dy="2" font-size="8">BE2</tspan><tspan dy="-2">+ΔV</tspan></text>
+        <line x1="704" y1="120" x2="704" y2="84" stroke="#dc2626" stroke-width="2"/>
+        <polygon points="704,79 700,87 708,87" fill="#dc2626"/>
+        <text x="714" y="106" font-size="11.5" font-weight="700" fill="#dc2626">g<tspan dy="2" font-size="8">m2</tspan><tspan dy="-2">ΔV (大得多!)</tspan></text>
+
+        <text x="733" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">∵ I<tspan dy="2" font-size="9">C2</tspan><tspan dy="-2"> &gt; I</tspan><tspan dy="2" font-size="9">C1</tspan><tspan dy="-2"> ⇒ g</tspan><tspan dy="2" font-size="9">m2</tspan><tspan dy="-2"> &gt; g</tspan><tspan dy="2" font-size="9">m1</tspan></text>
+      </svg>
+      <figcaption>
+        <strong>圖 9（11/30 筆記 P.3 &amp; Fig. 4.13, 4.18, 4.20）：</strong>大訊號模型適用任意大小的訊號變化（只要維持在主動區）；而 <span class="math-inline">g<sub>m</sub></span> 是 <span class="math-inline">I<sub>C</sub>-V<sub>BE</sub></span> 曲線在偏壓點的切線斜率，偏壓電流 <span class="math-inline">I<sub>C</sub></span> 越大，斜率越陡，放大能力越強！
+      </figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <div class="subcard">
+        <h4>📐 轉導 g<sub>m</sub> 公式與常用寫法</h4>
+        <div class="math-box" style="padding:10px 12px;">
+          g<sub>m</sub> ≡ <span class="frac"><span class="num">d I<sub>C</sub></span><span class="den">d V<sub>BE</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">V<sub>T</sub></span></span> I<sub>S</sub> exp<span class="frac"><span class="num">V<sub>BE</sub></span><span class="den">V<sub>T</sub></span></span> = <strong><span class="frac"><span class="num">I<sub>C</sub></span><span class="den">V<sub>T</sub></span></span></strong> &nbsp;(4.44)
+        </div>
+        <ul style="margin:6px 0 0; padding-left:20px; font-size:0.93rem;">
+          <li><strong>實例（必記心算技巧）：</strong>若 <span class="math-inline">I<sub>C</sub> = 1 mA, V<sub>T</sub> = 26 mV</span>，除了寫 <span class="math-inline">0.0385 Ω<sup>−1</sup> (38.5 mS)</span>，電子學更常直接寫成倒數形式 <strong><span class="math-inline">g<sub>m</sub> = 1 / (26 Ω)</span></strong>，後面算增益 <span class="math-inline">g<sub>m</sub> R<sub>C</sub></span> 時超好心算！</li>
+          <li><strong>對照二極體 (3.58)：</strong><span class="math-inline">r<sub>d</sub> = V<sub>T</sub> / I<sub>D</sub></span>，正好與 <span class="math-inline">g<sub>m</sub> = I<sub>C</sub> / V<sub>T</sub></span> 互為倒數結構！</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h4>💡 教授最愛考的「因果觀念」</h4>
+        <p style="margin:0 0 8px; font-size:0.94rem;">
+          很多同學學完 <span class="math-inline">I<sub>C</sub> = β I<sub>B</sub></span> 後，會誤以為 BJT 是「基極電流控制集極電流」。Razavi 與你的教授特別在筆記強調正確的物理因果鏈：
+        </p>
+        <div class="callout callout-teal" style="margin:0; padding:10px 14px;">
+          <strong>V<sub>BE</sub>（因） → 決定 I<sub>C</sub>（主角） → 需要比例 I<sub>B</sub> = I<sub>C</sub>/β（副產品） → KCL 相加得 I<sub>E</sub></strong>
+        </div>
+        <p style="margin:8px 0 0; font-size:0.92rem; color:var(--ink-muted);">
+          所以 <span class="math-inline">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub></span> 只跟 <span class="math-inline">I<sub>C</sub></span> 有關，即使製造誤差讓 <span class="math-inline">β</span> 變動，只要 <span class="math-inline">I<sub>C</sub></span> 固定，<span class="math-inline">g<sub>m</sub></span> 就不會變！
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4.4.4 -->
+  <section id="sec444" class="card card-d2" data-date="1130">
+    <h2 class="sec-title"><span class="sec-tag tag-d2">11/30 筆記 P.4</span>§4.4.4 Small-Signal Model（小訊號混合 π 模型）</h2>
+    <p>
+      對應課本 <strong>Section 4.4.4 (Fig. 4.22)</strong>。大訊號模型裡有非線性的指數函數，電路一複雜就很難算。因此我們在直流偏壓點附近加入<strong>微小電壓變化 <span class="math-inline">ΔV<sub>BE</sub></span>（簡記為 <span class="math-inline">v<sub>π</sub></span>）</strong>，把 BJT 線性化成兩個最簡單的元件！
+    </p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BJT 小訊號混合pi模型推導與電路圖">
+        <!-- Left: Derivation Steps -->
+        <rect x="14" y="12" width="446" height="206" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="237" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">兩步驟推導小訊號線性元件</text>
+
+        <rect x="30" y="50" width="414" height="62" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="44" y="72" font-size="13.5" font-weight="700" fill="#1e3a8a">① C-E 端（輸出）：受控電流源 g<tspan dy="3" font-size="10">m</tspan><tspan dy="-3"> v</tspan><tspan dy="3" font-size="10">π</tspan></text>
+        <text x="44" y="96" font-size="13" fill="#1e293b">V<tspan dy="2" font-size="9">BE</tspan><tspan dy="-2"> 變化 ΔV</tspan><tspan dy="2" font-size="9">BE</tspan><tspan dy="-2"> (記作 v</tspan><tspan dy="2" font-size="9">π</tspan><tspan dy="-2">) ⇒ C-E 電流變化 ΔI</tspan><tspan dy="2" font-size="9">C</tspan><tspan dy="-2"> = g</tspan><tspan dy="2" font-size="9">m</tspan><tspan dy="-2"> v</tspan><tspan dy="2" font-size="9">π</tspan></text>
+
+        <rect x="30" y="122" width="414" height="84" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+        <text x="44" y="144" font-size="13.5" font-weight="700" fill="#991b1b">② B-E 端（輸入）：等效線性電阻 r<tspan dy="3" font-size="10">π</tspan><tspan dy="-3"> = β / g</tspan><tspan dy="3" font-size="10">m</tspan></text>
+        <text x="44" y="167" font-size="13" fill="#1e293b">I<tspan dy="2" font-size="9">C</tspan><tspan dy="-2"> 變 ⇒ I</tspan><tspan dy="2" font-size="9">B</tspan><tspan dy="-2"> 跟著變：ΔI</tspan><tspan dy="2" font-size="9">B</tspan><tspan dy="-2"> = ΔI</tspan><tspan dy="2" font-size="9">C</tspan><tspan dy="-2">/β = (g</tspan><tspan dy="2" font-size="9">m</tspan><tspan dy="-2">/β) v</tspan><tspan dy="2" font-size="9">π</tspan></text>
+        <text x="44" y="191" font-size="13" font-weight="700" fill="#b91c1c">r<tspan dy="2" font-size="9">π</tspan><tspan dy="-2"> = v</tspan><tspan dy="2" font-size="9">π</tspan><tspan dy="-2"> / ΔI</tspan><tspan dy="2" font-size="9">B</tspan><tspan dy="-2"> = β / g</tspan><tspan dy="2" font-size="9">m</tspan><tspan dy="-2"> = β V</tspan><tspan dy="2" font-size="9">T</tspan><tspan dy="-2"> / I</tspan><tspan dy="2" font-size="9">C</tspan><tspan dy="-2"> （v</tspan><tspan dy="2" font-size="9">π</tspan><tspan dy="-2"> 約掉，確實是常數電阻！）</tspan></text>
+
+        <!-- Right: Hybrid-pi Circuit Diagram -->
+        <rect x="478" y="12" width="368" height="206" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+        <text x="662" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">BJT 小訊號模型（Hybrid-π Model）</text>
+
+        <!-- Base terminal -->
+        <circle cx="520" cy="84" r="4.5" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+        <text x="506" y="89" text-anchor="end" font-size="15" font-weight="700" fill="#dc2626">B</text>
+        <line x1="525" y1="84" x2="594" y2="84" stroke="#dc2626" stroke-width="2.2"/>
+        <!-- r_pi resistor -->
+        <line x1="594" y1="84" x2="594" y2="100" stroke="#dc2626" stroke-width="2.2"/>
+        <polyline points="594,100 586,106 602,114 586,122 602,130 586,138 602,146 594,152" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <line x1="594" y1="152" x2="594" y2="174" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="576" y="131" text-anchor="end" font-size="15" font-weight="700" fill="#dc2626">r<tspan dy="3" font-size="11">π</tspan></text>
+        <text x="612" y="106" font-size="14" font-weight="700" fill="#dc2626">+</text>
+        <text x="614" y="131" font-size="15" font-weight="700" fill="#dc2626">v<tspan dy="3" font-size="11">π</tspan></text>
+        <text x="612" y="156" font-size="16" font-weight="700" fill="#dc2626">−</text>
+
+        <!-- Collector terminal & g_m v_pi -->
+        <circle cx="792" cy="84" r="4.5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="806" y="89" font-size="15" font-weight="700" fill="#0f172a">C</text>
+        <line x1="787" y1="84" x2="710" y2="84" stroke="#0f172a" stroke-width="2.2"/>
+        <line x1="710" y1="84" x2="710" y2="104" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="710" cy="126" r="22" fill="#fff" stroke="#0f766e" stroke-width="2.4"/>
+        <line x1="710" y1="112" x2="710" y2="138" stroke="#0f766e" stroke-width="2.4"/>
+        <polygon points="710,142 704,132 716,132" fill="#0f766e"/>
+        <line x1="710" y1="148" x2="710" y2="174" stroke="#0f172a" stroke-width="2.2"/>
+        <text x="740" y="131" font-size="15" font-weight="700" fill="#0f766e">g<tspan dy="3" font-size="11">m</tspan><tspan dy="-3"> v</tspan><tspan dy="3" font-size="11">π</tspan></text>
+
+        <!-- Emitter terminal -->
+        <line x1="594" y1="174" x2="710" y2="174" stroke="#0f172a" stroke-width="2.2"/>
+        <line x1="652" y1="174" x2="652" y2="196" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="652" cy="200" r="4.5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="668" y="206" font-size="15" font-weight="700" fill="#0f172a">E</text>
+      </svg>
+      <figcaption>
+        <strong>圖 10（11/30 筆記 P.4 &amp; Fig. 4.22）：</strong>小訊號模型是之後整個電子學放大器分析的核心工具！請特別注意：<strong><span class="math-inline">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub></span> 與 <span class="math-inline">r<sub>π</sub> = β/g<sub>m</sub></span> 兩者都取決於直流偏壓電流 <span class="math-inline">I<sub>C</sub></span></strong>——高偏壓電流會讓 <span class="math-inline">g<sub>m</sub></span> 變大（增益更好），但也會讓輸入電阻 <span class="math-inline">r<sub>π</sub></span> 變小（這是設計上的重要權衡 trade-off）。
+      </figcaption>
+    </figure>
+
+    <div class="callout callout-teal">
+      <span class="callout-title">🔗 貫穿 11/23 與 11/30 的「大滿貫」呼應：</span>
+      回頭看看 11/23 第一頁的 <strong>§4.1 三端點元件</strong>！當時我們憑空畫了一個受控電流源 <span class="math-inline">I<sub>1</sub> = k V<sub>1</sub></span>，說只要做出它就能放大訊號。經過這兩週從物理到數學的推導，今天我們終於證實：<strong>工作在主動區的 BJT，在小訊號下就是 <span class="math-inline">g<sub>m</sub> v<sub>π</sub></span>（這裡的 <span class="math-inline">g<sub>m</sub></span> 就是當初的 <span class="math-inline">k</span>，只是輸入端多了一顆並聯的輸入電阻 <span class="math-inline">r<sub>π</sub></span>）！</strong>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PROFESSOR Q&A BANK (ALL 24 QUESTIONS, TAGGED BY DATE) -->
+  <!-- ===================================================================== -->
+  <section id="qa" class="card">
+    <h2 class="sec-title"><span class="sec-tag tag-dark">課堂抽問實戰</span>教授隨堂口試模擬題庫（共 22 題，依日期標記）</h2>
+    <p>
+      上方篩選器也能同步篩選這裡的題庫！複習時先點「全部收合」，看著題目試著講出關鍵字，再展開核對。
+    </p>
+
+    <div class="qa-controls">
+      <button class="btn-small" onclick="toggleAllQA(true)">全部展開</button>
+      <button class="btn-small" onclick="toggleAllQA(false)">全部收合（自我測驗模式）</button>
+    </div>
+
+    <!-- 11/23 Questions (Q1-Q12) -->
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q1（§4.1）為什麼二極體接上電阻無法放大訊號？公式怎麼寫？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：二端點元件、小訊號電阻 <span class="math-inline">r<sub>d</sub></span>、分壓必小於 1。</strong><br/>
+        順偏二極體在小訊號下等效為正電阻 <span class="math-inline">r<sub>d</sub></span>，與負載 <span class="math-inline">R</span> 串聯分壓得 <span class="math-inline">V<sub>out</sub> = V<sub>in</sub> · R/(r<sub>d</sub>+R) &lt; V<sub>in</sub></span>，永遠衰減。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q2（§4.1）三端點元件 V<sub>out</sub> = −k R<sub>L</sub> V<sub>in</sub> 的負號怎麼來的？k 的單位是？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：VCCS 向下抽電流、反相放大、電導 Ω⁻¹。</strong><br/>
+        受控源向下抽電流 <span class="math-inline">I<sub>1</sub> = kV<sub>1</sub></span>，電流從地往上流過 <span class="math-inline">R<sub>L</sub></span>，故 <span class="math-inline">V<sub>out</sub> = −kR<sub>L</sub>V<sub>in</sub></span>（反相）。只要 <span class="math-inline">|A<sub>v</sub>| = kR<sub>L</sub> &gt; 1</span> 即可放大；<span class="math-inline">k</span> 單位為 <span class="math-inline">Ω<sup>−1</sup></span>（即後來的 <span class="math-inline">g<sub>m</sub></span>）。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q3（§4.2）BJT 的 C、B、E 分別負責什麼？為何 Emitter 要重摻雜 (n⁺)？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：發射/控制/收集、<span class="math-inline">J<sub>n|dif</sub> ≫ J<sub>p|dif</sub></span>。</strong><br/>
+        E 發射載子、B 控制數量、C 收集載子。E 重摻雜成 <span class="math-inline">n<sup>+</sup></span> 可使 B-E 順偏時射入基極的電子擴散電流遠大於逆注入射極的電洞電流。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q4（§4.2）npn 看起來上下對稱，E 和 C 可以互換嗎？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：結構不對稱、摻雜濃度與面積不同。</strong><br/>
+        不行！實際上 E 是重摻雜 <span class="math-inline">n<sup>+</sup></span> 且面積小，C 是輕摻雜 <span class="math-inline">n</span> 且面積大，兩者不可互換。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q5（§4.2）符號上 E 端箭頭的方向代表什麼？電子往哪跑？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：傳統電流方向向下、電子向上發射。</strong><br/>
+        箭頭表示順偏時的傳統電流方向（由 p 指向 n，即 B→E 朝外）；電子帶負電，實際是從 E 向上射入 B。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q6（§4.2）為什麼 V<sub>E</sub>, V<sub>B</sub>, V<sub>C</sub> 不重要，跨壓 V<sub>BE</sub>, V<sub>CB</sub>, V<sub>CE</sub> 才重要？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：接面電位差決定順逆偏。</strong><br/>
+        元件物理行為由接面兩側的相對電壓差決定，三端點同時平移相同直流電位不影響運作。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q7（Fig. 4.5）逆偏 pn 接面平常不導電，為何注入電子反而會被收集到 n 端？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：少數載子、空乏區強電場 n→p、受力 F = −qE。</strong><br/>
+        逆偏只擋多數載子。對注入 p 區邊界的少數載子電子而言，空乏區由 n 指向 p 的強電場剛好順勢把它們掃進 n 區收集。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q8（§4.3）Active Mode 的偏壓條件是？實例 V<sub>BE</sub>=0.8V, V<sub>CE</sub>=1V 中 BC 偏壓為多少？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：BE 順偏 (V<sub>BE</sub>&gt;0)、BC 逆偏 (V<sub>BC</sub>&lt;0)。</strong><br/>
+        實例中 <span class="math-inline">V<sub>B</sub>=0.8V, V<sub>C</sub>=1V</span>，故 <span class="math-inline">V<sub>BC</sub> = −0.2V</span>（B-C 接面逆偏 0.2V），工作在 Active Mode。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q9（§4.3）為什麼不能把 BJT 簡化成兩顆背對背的二極體（Fig. 4.6b）？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：極薄共用基極 (~100 Å)、電晶體耦合效應。</strong><br/>
+        兩顆獨立二極體背對背時，上方逆偏二極體完全不導電；真實 BJT 因基極極薄，電子來不及復合就衝到 BC 空乏區被收集。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1123">
+      <summary><span><span class="qa-pill p-d1">11/23</span>Q10（§4.3）口述慢動作分解圖（1/3、2/3、3/3）的物理過程！</span></summary>
+      <div class="qa-body">
+        <strong>口訣：「射極噴、薄基衝、集極掃」。</strong><br/>
+        1/3 BE 順偏，<span class="math-inline">n<sup>+</sup></span> 大量發射電子（<span class="math-inline">J<sub>n|dif</sub> ≫ J<sub>p|dif</sub></span>）；2/3 基極極薄，電子迅速抵達 BC 空乏區邊界；3/3 BC 逆偏空乏區強電場將電子掃入 C 端收集。
+      </div>
+    </details>
+
+    <!-- 11/30 Questions (Q11-Q22) -->
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q11（§4.3.1）電子穿過 Base 區時，是靠漂移還是擴散？為什麼濃度分布是「線性」的？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：擴散 (Diffusion)、<span class="math-inline">x<sub>1</sub></span> 高濃度 → <span class="math-inline">x<sub>2</sub></span> 濃度為 0、薄基極幾乎無復合。</strong><br/>
+        Base 內部電場極小，漂移電流可忽略，主要靠<strong>擴散</strong>。在 B-E 邊界 <span class="math-inline">x<sub>1</sub></span> 因順偏注入而電子濃度極高；在 B-C 邊界 <span class="math-inline">x<sub>2</sub></span> 因電子一到就被強電場掃走，濃度降為 <strong>0</strong>。又因基極極薄、復合極少，兩點間近似呈現一條<strong>線性濃度梯度（linear gradient）</strong>。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q12（§4.3.1）寫出集極電流 I<sub>C</sub> 與 I<sub>S</sub> 的公式，並說明為何電子向上流、I<sub>C</sub> 卻是從 C 流入？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：<span class="math-inline">I<sub>C</sub> = I<sub>S</sub> exp(V<sub>BE</sub>/V<sub>T</sub>)</span>、<span class="math-inline">I<sub>S</sub> = A<sub>E</sub> q D<sub>n</sub> n<sub>i</sub><sup>2</sup> / (N<sub>B</sub> W<sub>B</sub>)</span>、電子帶負電。</strong><br/>
+        因 <span class="math-inline">V<sub>BE</sub> ≫ V<sub>T</sub></span> 省略 −1。電子從 E 經 B 往上流向 C，而電子帶負電，傳統電流方向與電子流相反，因此 <span class="math-inline">I<sub>C</sub></span> 是由集極 C 流入、射極 E 流出。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q13（§4.3.1）為什麼在主動區內，V<sub>CE</sub> 改變卻不影響 I<sub>C</sub>？前提條件是什麼？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：理想電流源、來幾個掃幾個、前提 <span class="math-inline">V<sub>CE</sub> ≥ V<sub>BE</sub></span>（<span class="math-inline">V<sub>CB</sub> ≥ 0</span>）。</strong><br/>
+        只要 <span class="math-inline">V<sub>CE</sub> ≥ V<sub>BE</sub></span> 讓 B-C 接面維持逆偏，空乏區電場就能把抵達 <span class="math-inline">x<sub>2</sub></span> 的電子全數掃進集極。有多少電子能抵達完全由 <span class="math-inline">V<sub>BE</sub></span> 決定，與 <span class="math-inline">V<sub>CE</sub></span> 無關（忽略 Early 效應時），因此在 <span class="math-inline">I<sub>C</sub>-V<sub>CE</sub></span> 圖上呈水平線，等效為理想電流源。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q14（§4.3.2）基極電流 I<sub>B</sub> 從哪裡來？為什麼它永遠跟 I<sub>C</sub> 成固定比例？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：兩大來源（① 逆注入射極電洞、② 基極內復合電洞）、Ch.2 Eq. (2.99)。</strong><br/>
+        ① B-E 本質就是順偏 pn 接面，由 (2.99) 可知電子擴散電流與電洞擴散電流的比值由摻雜常數決定；② 穿過基極的電子越多（<span class="math-inline">I<sub>C</sub></span> 越大），在基極復合掉的電洞也等比例增加。兩者相加使 <span class="math-inline">I<sub>C</sub> = β I<sub>B</sub></span>（<span class="math-inline">β ≈ 50~200</span>）。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q15（§4.3.2）寫出 I<sub>E</sub>, I<sub>C</sub>, I<sub>B</sub> 的 KCL 關係與 α 的定義，為何常近似 I<sub>C</sub> ≈ I<sub>E</sub>？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：<span class="math-inline">I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub> = (1 + 1/β)I<sub>C</sub></span>、<span class="math-inline">α = β/(β+1)</span>。</strong><br/>
+        因典型 <span class="math-inline">β ≈ 100</span>，算得 <span class="math-inline">α = 100/101 ≈ 0.99 ≈ 1</span>，射極電流幾乎 99% 都變成集極電流，故分析時常直接近似 <span class="math-inline">I<sub>C</sub> ≈ I<sub>E</sub></span>。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q16（§4.4.1）畫出 BJT 的大訊號模型，並說明四個量（V<sub>BE</sub>, I<sub>C</sub>, I<sub>B</sub>, I<sub>E</sub>）的因果順序！</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：B-E 接二極體（飽和電流 I<sub>S</sub>/β）、C-E 接壓控電流源 I<sub>S</sub>e<sup>V<sub>BE</sub>/V<sub>T</sub></sup>。</strong><br/>
+        因果鏈：<strong><span class="math-inline">V<sub>BE</sub> → I<sub>C</sub> → I<sub>B</sub> → I<sub>E</sub></span></strong>。是 <span class="math-inline">V<sub>BE</sub></span> 產生了 <span class="math-inline">I<sub>C</sub></span>，進而需要 <span class="math-inline">1/β</span> 倍的 <span class="math-inline">I<sub>B</sub></span>，最後兩者相加由射極流出成為 <span class="math-inline">I<sub>E</sub></span>。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q17（§4.4.3）什麼是轉導 g<sub>m</sub>？它的定義與推導結果是什麼？為何越大越好？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：<span class="math-inline">g<sub>m</sub> ≡ dI<sub>C</sub>/dV<sub>BE</sub> = I<sub>C</sub>/V<sub>T</sub></span>、電壓轉電流的能力。</strong><br/>
+        <span class="math-inline">g<sub>m</sub></span> 衡量「當 <span class="math-inline">V<sub>BE</sub></span> 微調一點點時，<span class="math-inline">I<sub>C</sub></span> 能產生多大的變化」。<span class="math-inline">g<sub>m</sub></span> 越大代表電壓控制電流的能力越強，做成放大器時增益越大。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q18（§4.4.3）若 I<sub>C</sub> = 1 mA，g<sub>m</sub> 等於多少？電子學裡最常怎麼表示它？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：<span class="math-inline">g<sub>m</sub> = 1/(26 Ω)</span>（或 38.5 mS）。</strong><br/>
+        代 <span class="math-inline">V<sub>T</sub> = 26 mV</span> 得 <span class="math-inline">g<sub>m</sub> = 1 mA / 26 mV = 1/(26 Ω) ≈ 0.0385 Ω<sup>−1</sup></span>。寫成「電阻的倒數」<span class="math-inline">1/(26 Ω)</span> 在後面算放大倍數 <span class="math-inline">g<sub>m</sub> R<sub>C</sub></span> 時最直觀好算！
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q19（§4.4.3）請解釋筆記 P.3 下方兩張圖（I<sub>C</sub>-V<sub>BE</sub> 與 I<sub>C</sub>-V<sub>CE</sub>）分別想表達什麼？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：切線斜率、偏壓點電流越高 g<sub>m</sub> 越大。</strong><br/>
+        左圖（<span class="math-inline">I<sub>C</sub>-V<sub>BE</sub></span>）：<span class="math-inline">g<sub>m</sub></span> 就是偏壓點 <span class="math-inline">(V<sub>BE0</sub>, I<sub>C0</sub>)</span> 處的切線斜率，小輸入 <span class="math-inline">±ΔV</span> 會映射成 <span class="math-inline">±g<sub>m</sub>ΔV</span>。<br/>
+        右圖（<span class="math-inline">I<sub>C</sub>-V<sub>CE</sub></span>）：比較高低兩個偏壓電流 <span class="math-inline">I<sub>C2</sub> &gt; I<sub>C1</sub></span>，同樣增加 <span class="math-inline">ΔV</span>，高偏壓處電流跳升 <span class="math-inline">g<sub>m2</sub>ΔV</span> 明顯大於低偏壓處 <span class="math-inline">g<sub>m1</sub>ΔV</span>，驗證 <span class="math-inline">g<sub>m</sub> ∝ I<sub>C</sub></span>。
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q20（§4.4.4）小訊號模型中的輸入電阻 r<sub>π</sub> 是怎麼推導出來的？為什麼它確實是一個線性電阻？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：<span class="math-inline">ΔI<sub>B</sub> = ΔI<sub>C</sub>/β = (g<sub>m</sub>/β) v<sub>π</sub></span> ⇒ <span class="math-inline">r<sub>π</sub> = v<sub>π</sub>/ΔI<sub>B</sub> = β/g<sub>m</sub></span>。</strong><br/>
+        當 B-E 跨壓有小變化 <span class="math-inline">v<sub>π</sub></span> 時，基極電流變化 <span class="math-inline">ΔI<sub>B</sub></span> 與 <span class="math-inline">v<sub>π</sub></span> 成正比（差一個常數倍 <span class="math-inline">g<sub>m</sub>/β</span>），兩者相除後 <span class="math-inline">v<sub>π</sub></span> 消掉，得到與訊號大小無關的常數電阻 <span class="math-inline">r<sub>π</sub> = β/g<sub>m</sub> = βV<sub>T</sub>/I<sub>C</sub></span>，滿足歐姆定律！
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q21（§4.4.4）如果我把偏壓電流 I<sub>C</sub> 調大兩倍，小訊號參數 g<sub>m</sub> 和 r<sub>π</sub> 會怎麼變？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：<span class="math-inline">g<sub>m</sub></span> 變 2 倍、<span class="math-inline">r<sub>π</sub></span> 變 1/2 倍（Trade-off）。</strong><br/>
+        因為 <span class="math-inline">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub></span>（正比於 <span class="math-inline">I<sub>C</sub></span>），所以 <span class="math-inline">g<sub>m</sub></span> 變大為 2 倍；而 <span class="math-inline">r<sub>π</sub> = β/g<sub>m</sub></span>（反比於 <span class="math-inline">I<sub>C</sub></span>），所以輸入電阻 <span class="math-inline">r<sub>π</sub></span> 會縮小為原本的一半！
+      </div>
+    </details>
+
+    <details class="qa-item" data-date="1130">
+      <summary><span><span class="qa-pill p-d2">11/30</span>Q22（銜接下堂課預習！）目前我們說 V<sub>CE</sub> 變動完全不影響 I<sub>C</sub>，真實元件真的是完全水平的嗎？</span></summary>
+      <div class="qa-body">
+        <strong>關鍵字：Early Effect（爾利效應）、有效基極寬度 <span class="math-inline">W<sub>B</sub></span> 變窄、輸出電阻 <span class="math-inline">r<sub>O</sub> = V<sub>A</sub>/I<sub>C</sub></span>。</strong><br/>
+        不是！下堂課 §4.4.5 會講：當 <span class="math-inline">V<sub>CE</sub></span> 變大時，B-C 逆偏空乏區會變寬、吃掉一點 Base 寬度，使有效 <span class="math-inline">W<sub>B</sub></span> 變小、濃度梯度變陡，導致 <span class="math-inline">I<sub>C</sub></span> 微幅上升（特性曲線微微上傾）。在小訊號模型中，就是在 C-E 間再並聯一顆輸出電阻 <span class="math-inline">r<sub>O</sub> = V<sub>A</sub>/I<sub>C</sub></span>！
+      </div>
+    </details>
+  </section>
+
+  <!-- Chapter 4 Remaining Preview -->
+  <section id="next" class="card">
+    <h2 class="sec-title"><span class="sec-tag tag-dark">下堂課預告</span>Chapter 4 尚未教到的最後三塊拼圖（§4.4.5 ~ §4.6）</h2>
+    <div class="table-scroll">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th style="width:16%;">課本章節</th>
+          <th style="width:24%;">核心主題</th>
+          <th style="width:32%;">關鍵公式</th>
+          <th style="width:28%;">白話物理意義</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>§4.4.5</strong></td>
+          <td>Early Effect（爾利效應）</td>
+          <td><span class="math-inline">I<sub>C</sub> = I<sub>S</sub> e<sup>V<sub>BE</sub>/V<sub>T</sub></sup> (1 + V<sub>CE</sub> / V<sub>A</sub>)</span><br/><span class="math-inline">r<sub>O</sub> = V<sub>A</sub> / I<sub>C</sub></span></td>
+          <td><span class="math-inline">V<sub>CE</sub></span> 越大讓 BC 空乏區越寬、<span class="math-inline">W<sub>B</sub></span> 變窄，<span class="math-inline">I<sub>C</sub></span> 微幅上升；小訊號在 C-E 間並聯 <span class="math-inline">r<sub>O</sub></span>。</td>
+        </tr>
+        <tr>
+          <td><strong>§4.5</strong></td>
+          <td>飽和區 (Saturation)</td>
+          <td><span class="math-inline">V<sub>BE</sub> &gt; 0</span> 且 <span class="math-inline">V<sub>BC</sub> &gt; 0</span><br/><small>深度飽和：<span class="math-inline">V<sub>CE,sat</sub> ≈ 0.2V</span></small></td>
+          <td>BC 接面也順偏了，基極電流暴增、<span class="math-inline">β</span> 崩跌，不再是受控電流源（類比放大器通常避開）。</td>
+        </tr>
+        <tr>
+          <td><strong>§4.6</strong></td>
+          <td>PNP 電晶體</td>
+          <td><span class="math-inline">I<sub>C</sub> = I<sub>S</sub> exp(V<sub>EB</sub> / V<sub>T</sub>)</span></td>
+          <td>載子換成電洞，直流電壓電流方向相反，但<strong>小訊號模型與 npn 完全相同</strong>！</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  電子學（一）Chapter 4 整合講義 ｜ 收錄 2026.11.23 ＋ 2026.11.30 上課筆記 ｜ 對應課本 Razavi Ch.4
+</footer>
+
+<script>
+  function showStep(stepNum) {
+    const btns = document.querySelectorAll('.step-btn');
+    const panels = document.querySelectorAll('.step-panel');
+    btns.forEach((b, idx) => {
+      const target = idx === 3 ? 0 : idx + 1;
+      b.classList.toggle('active', target === stepNum);
+    });
+    if (stepNum === 0) {
+      panels.forEach(p => p.classList.add('active'));
+    } else {
+      panels.forEach((p, idx) => {
+        p.classList.toggle('active', idx + 1 === stepNum);
+      });
+    }
+  }
+
+  function toggleAllQA(openState) {
+    document.querySelectorAll('details.qa-item').forEach(d => {
+      if (!d.classList.contains('hidden-by-filter')) {
+        d.open = openState;
+      }
+    });
+  }
+
+  function filterDate(mode) {
+    const items = document.querySelectorAll('[data-date]');
+    items.forEach(el => {
+      const d = el.getAttribute('data-date');
+      if (mode === 'all' || d === mode) {
+        el.classList.remove('hidden-by-filter');
+      } else {
+        el.classList.add('hidden-by-filter');
+      }
+    });
+    const bAll = document.getElementById('btn-all');
+    const b1 = document.getElementById('btn-1123');
+    const b2 = document.getElementById('btn-1130');
+    bAll.className = 'filter-btn' + (mode === 'all' ? ' active-all' : '');
+    b1.className = 'filter-btn' + (mode === '1123' ? ' active-d1' : '');
+    b2.className = 'filter-btn' + (mode === '1130' ? ' active-d2' : '');
+  }
+</script>
+
+<button id="toTop" type="button" aria-label="回到頁面頂端">▲ 頂端</button>
+
+<script>
+  const tocBar = document.getElementById('tocBar');
+  const navToggle = document.getElementById('navToggle');
+  navToggle.addEventListener('click', () => {
+    const collapsed = tocBar.classList.toggle('collapsed');
+    navToggle.setAttribute('aria-expanded', String(!collapsed));
+  });
+  document.querySelectorAll('.toc-row a').forEach(a => {
+    a.addEventListener('click', () => {
+      tocBar.classList.add('collapsed');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  const toTopBtn = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTopBtn.classList.toggle('show', window.scrollY > 600);
+  });
+  toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+</body>
+</html>
